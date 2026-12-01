@@ -1,0 +1,13 @@
+# local tooling and scratch output
+.claude/live-shots/
+ad/work/
+ad/composition/.hyperframes/
+node_modules/
+*.log
+.DS_Store
+Thumbs.db
+
+# kept out of the public repo: the about site (hosted on Neocities), the launch-video project, local preview tooling
+about/
+ad/
+.claude/

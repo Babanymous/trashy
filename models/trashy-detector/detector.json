@@ -67,5 +67,8 @@
     "Trash": 0.75
    }
   }
- }
+ },
+ "webgpu": true,
+ "weights": "float16",
+ "converted": "2026-12-01: float64 position embedding stored, MaxPool ceil_mode off, size-only maths precomputed, weights as float16 (same answers, runs on WebGPU)"
 }

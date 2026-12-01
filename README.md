@@ -6,7 +6,7 @@ A small AI that sorts trash from a photo. It runs entirely in the browser: pictu
 
 ## How it works
 
-1. A trained object detector ([D-FINE nano](https://github.com/Peterande/D-FINE), Apache-2.0, fine-tuned on trash photos) finds every item in the photo, draws a box around it and names its category. It runs with [ONNX Runtime Web](https://onnxruntime.ai) and takes about 2–4 seconds.
+1. A trained object detector ([D-FINE nano](https://github.com/Peterande/D-FINE), Apache-2.0, fine-tuned on trash photos) finds every item in the photo, draws a box around it and names its category. It runs with [ONNX Runtime Web](https://onnxruntime.ai) on the phone's graphics chip (WebGPU) when the browser has one, otherwise on the processor (up to 4 cores). A photo takes well under a second on the graphics chip and about 1–3 seconds on the processor. Add `?gpu=0` to the address to force the processor.
 2. If the detector can't load (for example when `index.html` is opened straight from disk), Trashy falls back to the classic method: [MobileNet v2](https://github.com/tensorflow/tfjs-models/tree/master/mobilenet) (TensorFlow.js) fingerprints each part of the photo, and the fingerprint is compared with ~8,000 stored examples.
 
 Categories: **Paper, Plastic, Glass, Metal, Trash**.
@@ -18,16 +18,17 @@ The app is available in English, German and Russian (picked from the browser lan
 | Path | What it is |
 |---|---|
 | `index.html` | The app |
-| `models/trashy-detector/` | The default detector, Trashy-0.1 (`model.onnx`, 15 MB, and `detector.json` with its test results) |
+| `models/trashy-detector/` | The default detector, Trashy-0.1 (`model.onnx`, 8 MB, and `detector.json` with its test results) |
 | `models/trashy-axel-1-3/` | A second detector, Trashy-Axel 1.3: stricter, so fewer extra boxes but fewer items found. Chosen in the ⋯ menu and only downloaded when picked |
-| `models/trashy-caracas-2/` | A third detector, Trashy Caracas 2: the biggest model (D-FINE small, 41 MB, about three times slower per photo), trained with the most photos. Chosen in the ⋯ menu and only downloaded when picked |
+| `models/trashy-caracas-2/` | A third detector, Trashy Caracas 2: the biggest model (D-FINE small, 21 MB, about two to three times slower per photo on the processor), trained with the most photos. Chosen in the ⋯ menu and only downloaded when picked |
 | `image-model.js` | Stored examples for the classic method (~3.4 MB) |
 | `image-trainer.html` | Tool for training a classic model from your own photos |
-| `lib/` | TensorFlow.js and MobileNet code; `lib/ort/` is ONNX Runtime Web |
+| `lib/` | TensorFlow.js and MobileNet code; `lib/ort/` is ONNX Runtime Web 1.31.1: `ort.wasm.min.js` (processor) and `ort.webgpu.min.js` with the `asyncify` files (graphics chip, only loaded when the device has one) |
 | `train-trashy-detector.ipynb` | Google Colab notebook that trains the detector |
 | `models/mobilenet_v2_100_224/` | MobileNet weights (`model-packed.js` is used when `index.html` is opened from disk) |
 | `manifest.webmanifest`, `icons/` | Lets people install Trashy on their phone (Android and iPhone) |
-| `sw.js` | Offline support: saves the app and models on the phone after the first visit. **Change `VERSION` in it whenever a model or library file changes**, or installed copies keep the old files |
+| `sw.js` | Offline support: saves the app and models on the phone after the first visit. It also adds the headers that let the model use several processor cores. **Run `node tools/bump-sw.mjs` before publishing**: it changes `VERSION` when a model or library file changed, or installed copies keep the old files |
+| `tools/bump-sw.mjs` | Sets `VERSION` in `sw.js` from the contents of the models, libraries and fonts |
 | `svg/`, `trashy-logo.svg` | Mascot and logo |
 | `fonts/` | Onest and JetBrains Mono (SIL Open Font License) |
 | `sakuga/` | Button and slider reactions: `core.js` and `slider.js` are [Sakuga VFX](https://github.com/finktheartist/sakuga-vfx) by Justin Finkelman (MIT, see `sakuga/LICENSE`); `trashy-fx.js` recolours them and adds the button reactions and the model slider. The about page has its own copy in `about/sakuga/` |
@@ -48,6 +49,8 @@ The app is available in English, German and Russian (picked from the browser lan
 - [GARBAGE CLASSIFICATION 3](https://universe.roboflow.com/material-identification/garbage-classification-3) by Material Identification (Roboflow Universe, via [keremberke/garbage-object-detection](https://huggingface.co/datasets/keremberke/garbage-object-detection)), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
 - [MRS Trash Detection](https://huggingface.co/datasets/alexNova/MRS-Trash-Detection) by YizheDev (first published on [ModelScope](https://www.modelscope.cn/datasets/YizheDev/trash_detection)), Apache License 2.0
 - The author's own photos
+
+The models in `models/` are stored for graphics chips: the float64 position embedding is saved as numbers, the first MaxPool has `ceil_mode` off (stride 1, so no effect) and the weights are stored as float16 (turned back into float32 when loading). On test photos this gave the same items, boxes and categories, with confidences within 0.001. The notebook exports models this way; `detector.json` says so with `"webgpu": true`.
 
 ## Accuracy
 

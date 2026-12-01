@@ -571,7 +571,7 @@ en:{title:'Trashy: Trash sorting AI',lang:'Language',loading:'Loading…',
  errNet:'Couldn’t load the image engine. Reload the page to try again.',
  ready:n=>`<b>Ready</b> with ${n} categories`,readyM:n=>`<b>Ready</b> · ${n}`,loadingM:(n,p)=>`Loading ${n}…${p==null?'':' '+p+'%'}`,errSwitch:n=>`Couldn’t load ${n}`,
  switched:n=>`Now I’m ${n}. Send me a picture.`,switchFail:(n,o)=>`I couldn’t load ${n}. Check your internet and try again. I’m still ${o}.`,
- mModel:'Model',dT01:'Finds more items',sLow:'Low',sMid:'Middle',sHigh:'High',dAxel:'Fewer extra boxes',dCaracas:'Biggest model, 41 MB, slower',
+ mModel:'Model',dT01:'Finds more items',sLow:'Low',sMid:'Middle',sHigh:'High',dAxel:'Fewer extra boxes',dCaracas:'Biggest model, 21 MB, slower',
  greet:n=>`Hi, I’m ${n}. Send me a picture of some trash, even with a few different items, and I’ll tell you what I see.`,
  how:['How it works','You send me a picture of an item.','I look for items in it and compare each one with what I learned in training.','I draw a box around each item and tell you the category and how sure I am.'],
  sure:n=>`That’s ${n}.`,likely:n=>`Looks like ${n}.`,unsure:n=>`Hmm, maybe ${n}? I’m not sure.`,
@@ -601,7 +601,7 @@ de:{title:'Trashy: KI zum Mülltrennen',lang:'Sprache',loading:'Wird geladen…'
  errNet:'Die Bilderkennung konnte nicht geladen werden. Lade die Seite neu und versuch es nochmal.',
  ready:n=>`<b>Bereit</b> mit ${n} Kategorien`,readyM:n=>`<b>Bereit</b> · ${n}`,loadingM:(n,p)=>`${n} wird geladen…${p==null?'':' '+p+'%'}`,errSwitch:n=>`${n} konnte nicht geladen werden`,
  switched:n=>`Jetzt bin ich ${n}. Schick mir ein Foto.`,switchFail:(n,o)=>`Ich konnte ${n} nicht laden. Prüfe deine Internetverbindung und versuch es nochmal. Ich bin weiterhin ${o}.`,
- mModel:'Modell',dT01:'Findet mehr Gegenstände',sLow:'Niedrig',sMid:'Mittel',sHigh:'Hoch',dAxel:'Weniger falsche Rahmen',dCaracas:'Größtes Modell, 41 MB, langsamer',
+ mModel:'Modell',dT01:'Findet mehr Gegenstände',sLow:'Niedrig',sMid:'Mittel',sHigh:'Hoch',dAxel:'Weniger falsche Rahmen',dCaracas:'Größtes Modell, 21 MB, langsamer',
  greet:n=>`Hi, ich bin ${n}. Schick mir ein Foto von deinem Müll, gerne auch mit mehreren Sachen, und ich sage dir, was ich sehe.`,
  how:['So funktioniert’s','Du schickst mir ein Foto.','Ich suche die Gegenstände darauf und vergleiche jeden mit dem, was ich im Training gelernt habe.','Ich zeichne einen Rahmen um jeden Gegenstand und sage dir die Kategorie und wie sicher ich bin.'],
  sure:n=>`Das ist ${n}.`,likely:n=>`Sieht aus wie ${n}.`,unsure:n=>`Hmm, vielleicht ${n}? Ich bin mir nicht sicher.`,
@@ -631,7 +631,7 @@ ru:{title:'Trashy: ИИ для сортировки мусора',lang:'Язык
  errNet:'Не удалось загрузить распознавание изображений. Перезагрузите страницу и попробуйте снова.',
  ready:n=>`<b>Готов</b> · категорий: ${n}`,readyM:n=>`<b>Готов</b> · ${n}`,loadingM:(n,p)=>`Загрузка ${n}…${p==null?'':' '+p+'%'}`,errSwitch:n=>`Не удалось загрузить ${n}`,
  switched:n=>`Теперь я ${n}. Пришлите мне фото.`,switchFail:(n,o)=>`Не удалось загрузить ${n}. Проверьте интернет и попробуйте снова. Я по-прежнему ${o}.`,
- mModel:'Модель',dT01:'Находит больше предметов',sLow:'Низкий',sMid:'Средний',sHigh:'Высокий',dAxel:'Меньше лишних рамок',dCaracas:'Самая большая модель, 41 МБ, медленнее',
+ mModel:'Модель',dT01:'Находит больше предметов',sLow:'Низкий',sMid:'Средний',sHigh:'Высокий',dAxel:'Меньше лишних рамок',dCaracas:'Самая большая модель, 21 МБ, медленнее',
  greet:n=>`Привет, я ${n}. Пришлите мне фото мусора, можно сразу с несколькими предметами, и я скажу, что вижу.`,
  how:['Как это работает','Вы отправляете мне фото.','Я ищу на нём предметы и сравниваю каждый с тем, чему научился.','Я обвожу каждый предмет рамкой и называю категорию и насколько я уверен.'],
  sure:n=>`Это ${n}.`,likely:n=>`Похоже, это ${n}.`,unsure:n=>`Хм, может быть, ${n}? Я не уверен.`,
@@ -1075,11 +1075,22 @@ function slideTo(i){const m=DET_MODELS[i];if(m&&m.id!==S.det.id){pickDetector(m.
 $('detSlider').addEventListener('change',e=>slideTo(+e.currentTarget.value));
 /* the Low / Middle / High words under the stops also move the thumb (the slider itself handles the keyboard) */
 $('detMenu').querySelectorAll('.scale span').forEach((s,i)=>s.onclick=()=>{$('detSlider').value=i;slideTo(i)});
-async function loadOrt(){
- await script('lib/ort/ort.wasm.min.js');
+/* WebGPU: the graphics chip runs the model, 4-8x faster than the processor. Its runtime (ort.webgpu.min.js) is only
+   fetched when the browser offers a graphics adapter and the model is marked "webgpu" in detector.json; ?gpu=0 turns it off.
+   Only one runtime can be loaded per page, so the first model decides which one. */
+let gpuCheck=null;
+const gpuAvailable=()=>gpuCheck||(gpuCheck=(async()=>{
+ if(FILE||!navigator.gpu||new URLSearchParams(location.search).get('gpu')==='0')return false;
+ try{return !!await navigator.gpu.requestAdapter()}catch(_){return false}
+})());
+let ortGpu=null;
+async function loadOrt(wantGpu){
+ if(ortGpu==null)ortGpu=wantGpu&&await gpuAvailable();
+ await script(ortGpu?'lib/ort/ort.webgpu.min.js':'lib/ort/ort.wasm.min.js');
  ort.env.wasm.wasmPaths=new URL('lib/ort/',location.href).href;
- ort.env.wasm.proxy=true; /* the model works in the background, so the camera picture and the axolotl keep moving */
- ort.env.wasm.numThreads=self.crossOriginIsolated?Math.min(4,navigator.hardwareConcurrency||1):1;
+ ort.env.wasm.proxy=!ortGpu; /* on the processor the model works in a background worker, so the camera picture and the axolotl keep moving (that worker can't reach the graphics chip) */
+ ort.env.wasm.numThreads=self.crossOriginIsolated?Math.min(4,navigator.hardwareConcurrency||1):1; /* sw.js makes the page isolated, so this is usually 4 */
+ return ortGpu;
 }
 /* downloads a model and reports how far it got (no percentage if the server doesn't say the size) */
 async function fetchBytes(url,onP){
@@ -1094,9 +1105,22 @@ async function fetchBytes(url,onP){
 async function loadDet(m,onP){
  const r=await fetch(m.dir+'detector.json');if(!r.ok)throw 0;
  const cfg=await r.json();if(cfg.format!=='trashy-dfine-v1')throw 0;
- await loadOrt();
+ const gpu=await loadOrt(!!cfg.webgpu)&&!!cfg.webgpu;
  const src=onP?await fetchBytes(m.dir+'model.onnx',onP):m.dir+'model.onnx';
- return {m,cfg,s:await ort.InferenceSession.create(src,{executionProviders:['wasm']})};
+ const d={m,cfg,s:await ort.InferenceSession.create(src,{executionProviders:['wasm']}),gpu:false};
+ /* The processor is ready within a second. The graphics chip first needs a practice run on a blank picture to
+    prepare itself (a few seconds), so that happens in the background and useDetector switches over when it's done.
+    If the chip can't run the model, the processor simply keeps going. */
+ if(gpu)d.toGpu=(async()=>{
+  let s;
+  try{
+   s=await ort.InferenceSession.create(src,{executionProviders:['webgpu']});
+   const N=cfg.input||640;
+   await s.run({[s.inputNames[0]]:new ort.Tensor('float32',new Float32Array(3*N*N),[1,3,N,N])});
+   return s;
+  }catch(e){console.warn('Trashy: the graphics chip could not run '+m.name+', using the processor',e);try{await s?.release()}catch(_){}return null}
+ })();
+ return d;
 }
 /* resolves false if the model could not be loaded (then the previous one stays) */
 async function useDetector(id,onP){
@@ -1112,6 +1136,13 @@ async function useDetector(id,onP){
   if(m!==DET_MODELS[0]){D.id=DET_MODELS[0].id;markDetMenu();return useDetector(D.id)}
   return false;
  }
+ /* the graphics chip is ready: new photos go to it, and the processor copy is closed after a photo still being scanned */
+ d.toGpu?.then(g=>{
+  if(!g)return;
+  if(D.cur!==d){g.release().catch(()=>{});return}
+  const cpu=d.s;d.s=g;d.gpu=true;
+  Promise.resolve(D.run).catch(()=>{}).then(()=>cpu.release()).catch(()=>{});
+ });
  if(turn!==D.turn){d.s.release();return true}
  const old=D.cur;D.cur=d;store.set('trashy-model',m.id);
  if(old)Promise.resolve(D.run).catch(()=>{}).then(()=>old.s.release()).catch(()=>{}); /* after a photo still being scanned */
@@ -1244,7 +1275,7 @@ $('liveBtn').onclick=openLive;
 
 /* ---------- Start-up ---------- */
 $('detMenu').hidden=FILE;markDetMenu();
-/* the first download is the big one (about 30 MB), so the status shows how far it is */
+/* the first download is the big one (about 23 MB: runtime and model), so the status shows how far it is */
 S.det.ready=useDetector(S.det.id,FILE?null:p=>status('','loadingM',modelById(S.det.id).name,p));
 const ready=(async()=>{
  const first=S.det.ready;
