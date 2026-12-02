@@ -170,7 +170,7 @@ button:active{transform:scale(.98)}
 #menu button:hover{background:var(--raised)}
 #detMenu{display:grid;gap:2px;border-top:1px solid var(--line);margin-top:4px;padding-top:4px}
 #detMenu p{margin:8px 12px 4px;font-size:12px;line-height:16px;color:var(--mut)}
-/* the model slider (Sakuga VFX): low is Trashy-0.1, middle Axel, high Caracas */
+/* the model slider (Sakuga VFX): low is Kage 1, middle Axel, high Caracas */
 :root{--sk-card:var(--surface);--sk-ink:var(--ink);--sk-pri:var(--accent);--sk-acc:var(--accent-ink);--sk-bw:2px;--sk-slider-width:100%}
 #detSlider{display:block;margin:34px 28px 0}
 #detMenu .scale{position:relative;height:20px;margin:2px 28px 0;font:400 11px/20px var(--mono);color:var(--mut)}
@@ -317,7 +317,7 @@ dialog[open]::backdrop{background:rgb(22 21 19/.5)}
  <ul class="chips"><li data-i18n="chip1">Finds several items</li><li data-i18n="chip2">Draws a box around each</li><li data-i18n="chip3">Shows how sure it is</li></ul></div></section></main>
 <div class="dock">
  <div id="drop">
-  <nav id="menu" aria-label="Menu"><button type="button" data-a="live" id="liveMenu"><b>Trashy Live</b><small data-i18n="dLive">Point the camera, I say what I see</small></button><button type="button" data-a="how" data-i18n="mHow">How it works</button><button type="button" data-a="clear" data-i18n="mClear">Clear chat</button><button type="button" data-a="export" id="fixMenu" hidden></button><button type="button" data-a="install" id="instMenu" data-i18n="mInstall" hidden>Install on your phone</button><div id="detMenu" role="group" aria-labelledby="detL"><p id="detL" data-i18n="mModel">Model</p><trashy-model-slider id="detSlider" min="0" max="2" step="1" value="0" unit="" label="Model" names="Trashy-0.1|Axel 1.3|Caracas 2"></trashy-model-slider><div class="scale" aria-hidden="true"><span data-i18n="sLow">Low</span><span data-i18n="sMid">Middle</span><span data-i18n="sHigh">High</span></div><small id="detNote"></small></div></nav>
+  <nav id="menu" aria-label="Menu"><button type="button" data-a="live" id="liveMenu"><b>Trashy Live</b><small data-i18n="dLive">Point the camera, I say what I see</small></button><button type="button" data-a="how" data-i18n="mHow">How it works</button><button type="button" data-a="clear" data-i18n="mClear">Clear chat</button><button type="button" data-a="export" id="fixMenu" hidden></button><button type="button" data-a="install" id="instMenu" data-i18n="mInstall" hidden>Install on your phone</button><div id="detMenu" role="group" aria-labelledby="detL"><p id="detL" data-i18n="mModel">Model</p><trashy-model-slider id="detSlider" min="0" max="2" step="1" value="0" unit="" label="Model" names="Kage 1|Axel 1.3|Caracas 2"></trashy-model-slider><div class="scale" aria-hidden="true"><span data-i18n="sLow">Low</span><span data-i18n="sMid">Middle</span><span data-i18n="sHigh">High</span></div><small id="detNote"></small></div></nav>
   <div class="bar"><button type="button" class="act main" id="cam"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8.5A2.5 2.5 0 0 1 6.5 6h1.7l1.3-2h5l1.3 2h1.7A2.5 2.5 0 0 1 20 8.5v8a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 4 16.5z"/><circle cx="12" cy="12.3" r="3.4"/></svg><span data-i18n="take">Take photo</span></button><button type="button" class="act" id="liveBtn" aria-label="Trashy Live" title="Trashy Live"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V6.5A2.5 2.5 0 0 1 6.5 4H9M15 4h2.5A2.5 2.5 0 0 1 20 6.5V9M20 15v2.5a2.5 2.5 0 0 1-2.5 2.5H15M9 20H6.5A2.5 2.5 0 0 1 4 17.5V15"/><circle cx="12" cy="12" r="3.2"/></svg><span>Live</span></button><button type="button" class="act main" id="gal" aria-label="Choose photo" data-i18n-aria="choose"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="3"/><circle cx="9" cy="10" r="1.8"/><path d="M20.5 15.5l-4.5-4.5-8.5 8.5"/></svg><span data-i18n="choose">Choose photo</span></button><span class="or" data-i18n="dropHint">or drop or paste a picture here</span><button id="pick" type="button" aria-label="More" data-i18n-aria="more" aria-haspopup="true" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5.5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="18.5" cy="12" r="1.6"/></svg></button></div>
   <input id="files" type="file" accept="image/*" multiple hidden>
   <input id="camIn" type="file" accept="image/*" capture="environment" hidden>
@@ -1087,7 +1087,8 @@ const botName=()=>FILE?DET_MODELS[0].name:modelById(S.det.id).name;
 const DET_NOTES={kage1:'dKage',axel1:'dAxel',caracas1:'dCaracas'};
 function markDetMenu(){
  const sl=$('detSlider'),i=Math.max(0,DET_MODELS.findIndex(m=>m.id===S.det.id));
- if(sl){sl.setAttribute('value',i);sl.setAttribute('label',tr('mModel'))}
+ if(sl){sl.setAttribute('value',i);sl.setAttribute('label',tr('mModel'));
+  sl.setAttribute('names',DET_MODELS.map(m=>m.name.replace(/^Trashy[- ]/,'')).join('|'))} /* the names always follow DET_MODELS */
  $('detNote').textContent=tr(DET_NOTES[S.det.id]||'dKage');
 }
 /* picking happens when the thumb is let go (or with the arrow keys), so a fast drag across does not load every model */
@@ -1112,6 +1113,11 @@ async function loadOrt(wantGpu){
  ort.env.wasm.numThreads=self.crossOriginIsolated?Math.min(4,navigator.hardwareConcurrency||1):1; /* sw.js makes the page isolated, so this is usually 4 */
  return ortGpu;
 }
+/* One ONNX Runtime task at a time. The WebGPU runtime pauses inside while it waits for the graphics chip, and any other
+   call during that pause (a photo, closing a model) corrupts its memory: every later photo then fails until a reload.
+   So every create, run and release goes through this queue, in the order it was asked for. */
+let ortQueue=Promise.resolve();
+function ortDo(f){const p=ortQueue.then(f,f);ortQueue=p.then(()=>{},()=>{});return p}
 /* downloads a model and reports how far it got (no percentage if the server doesn't say the size) */
 async function fetchBytes(url,onP){
  const r=await fetch(url);if(!r.ok)throw 0;
@@ -1127,18 +1133,23 @@ async function loadDet(m,onP){
  const cfg=await r.json();if(cfg.format!=='trashy-dfine-v1')throw 0;
  const gpu=await loadOrt(!!cfg.webgpu)&&!!cfg.webgpu;
  const src=onP?await fetchBytes(m.dir+'model.onnx',onP):m.dir+'model.onnx';
- const d={m,cfg,s:await ort.InferenceSession.create(src,{executionProviders:['wasm']}),gpu:false};
+ const d={m,cfg,s:await ortDo(()=>ort.InferenceSession.create(src,{executionProviders:['wasm']})),gpu:false,dropped:false};
  /* The processor is ready within a second. The graphics chip first needs a practice run on a blank picture to
     prepare itself (a few seconds), so that happens in the background and useDetector switches over when it's done.
+    It starts 1.5 s later, so a photo sent right away (?example) is scanned on the processor first instead of waiting.
+    If the model was switched away meanwhile (d.dropped), the chip is not prepared at all.
     If the chip can't run the model, the processor simply keeps going. */
  if(gpu)d.toGpu=(async()=>{
   let s;
   try{
-   s=await ort.InferenceSession.create(src,{executionProviders:['webgpu']});
+   await sleep(1500);
+   if(d.dropped)return null;
+   s=await ortDo(()=>ort.InferenceSession.create(src,{executionProviders:['webgpu']}));
+   if(d.dropped){ortDo(()=>s.release()).catch(()=>{});return null}
    const N=cfg.input||640;
-   await s.run({[s.inputNames[0]]:new ort.Tensor('float32',new Float32Array(3*N*N),[1,3,N,N])});
+   await ortDo(()=>s.run({[s.inputNames[0]]:new ort.Tensor('float32',new Float32Array(3*N*N),[1,3,N,N])}));
    return s;
-  }catch(e){console.warn('Trashy: the graphics chip could not run '+m.name+', using the processor',e);try{await s?.release()}catch(_){}return null}
+  }catch(e){console.warn('Trashy: the graphics chip could not run '+m.name+', using the processor',e);if(s)ortDo(()=>s.release()).catch(()=>{});return null}
  })();
  return d;
 }
@@ -1156,16 +1167,17 @@ async function useDetector(id,onP){
   if(m!==DET_MODELS[0]){D.id=DET_MODELS[0].id;markDetMenu();return useDetector(D.id)}
   return false;
  }
- /* the graphics chip is ready: new photos go to it, and the processor copy is closed after a photo still being scanned */
+ /* the graphics chip is ready: new photos go to it, and the processor copy is closed (the queue lets a photo
+    still being scanned finish first) */
  d.toGpu?.then(g=>{
   if(!g)return;
-  if(D.cur!==d){g.release().catch(()=>{});return}
+  if(D.cur!==d){ortDo(()=>g.release()).catch(()=>{});return}
   const cpu=d.s;d.s=g;d.gpu=true;
-  Promise.resolve(D.run).catch(()=>{}).then(()=>cpu.release()).catch(()=>{});
+  ortDo(()=>cpu.release()).catch(()=>{});
  });
- if(turn!==D.turn){d.s.release();return true}
+ if(turn!==D.turn){d.dropped=true;const s=d.s;ortDo(()=>s.release()).catch(()=>{});return true}
  const old=D.cur;D.cur=d;store.set('trashy-model',m.id);
- if(old)Promise.resolve(D.run).catch(()=>{}).then(()=>old.s.release()).catch(()=>{}); /* after a photo still being scanned */
+ if(old){old.dropped=true;const s=old.s;ortDo(()=>s.release()).catch(()=>{})} /* after a photo still being scanned */
  return true;
 }
 /* switching models: a chat message with a progress bar stays until the new model is completely loaded */
@@ -1205,7 +1217,7 @@ async function detectDF(src,W=src.naturalWidth,H=src.naturalHeight){
  const cx=S.det.cx;cx.drawImage(src,0,0,N,N); /* stretched to N x N, like in training */
  const px=cx.getImageData(0,0,N,N).data,f=new Float32Array(3*N*N);
  for(let i=0;i<N*N;i++){f[i]=px[i*4]/255;f[N*N+i]=px[i*4+1]/255;f[2*N*N+i]=px[i*4+2]/255}
- const s=d.s;S.det.run=s.run({[s.inputNames[0]]:new ort.Tensor('float32',f,[1,3,N,N])});const o=await S.det.run;
+ const s=d.s;S.det.run=ortDo(()=>s.run({[s.inputNames[0]]:new ort.Tensor('float32',f,[1,3,N,N])}));const o=await S.det.run;
  const L=o[s.outputNames[0]],B=o[s.outputNames[1]],Q=L.dims[1],K=L.dims[2],thr=d.cfg.threshold||.35,out=[];
  const th=d.cfg.classes.map(n=>(d.cfg.thresholds||{})[n]||thr); /* confidence level per category (round-2 models) */
  for(let q=0;q<Q;q++)for(let k=0;k<K;k++){
