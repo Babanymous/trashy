@@ -11,3 +11,6 @@ Thumbs.db
 about/
 ad/
 .claude/
+
+# private business documents
+business/

@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Trashy: Trash sorting AI</title>
-<meta name="description" content="Take a photo of your trash and Trashy finds each item and tells you if it is paper, plastic, glass, metal or general waste. Free, no account, runs on your device, works offline.">
+<meta name="description" content="Take a photo of your trash and Trashy finds each item and tells you which bin it goes in: plastic (yellow), paper (blue), organic (green) or general waste (black). Free, no account, runs on your device, works offline.">
 <link rel="canonical" href="https://babanymous.github.io/trashy/">
 <link rel="alternate" hreflang="en" href="https://babanymous.github.io/trashy/">
 <link rel="alternate" hreflang="de" href="https://babanymous.github.io/trashy/?lang=de">
@@ -11,13 +11,13 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Trashy">
 <meta property="og:title" content="Trashy: Sort your trash with one photo">
-<meta property="og:description" content="Free AI that finds each item in your photo and tells you if it is paper, plastic, glass, metal or general waste. Private: runs on your device.">
+<meta property="og:description" content="Free AI that finds each item in your photo and tells you which bin it goes in: plastic (yellow), paper (blue), organic (green) or general waste (black). Private: runs on your device.">
 <meta property="og:url" content="https://babanymous.github.io/trashy/">
 <meta property="og:image" content="https://babanymous.github.io/trashy/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","@id":"https://babanymous.github.io/trashy/#app","name":"Trashy","alternateName":"Trashy AI","url":"https://babanymous.github.io/trashy/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any (web browser); installable on Android and iPhone","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"inLanguage":["en","de","ru"],"image":"https://babanymous.github.io/trashy/og.png","description":"A free AI that sorts trash from a photo: it finds each item, draws a box around it and says whether it is paper, plastic, glass, metal or general waste. Runs on the device, works offline once installed.","sameAs":["https://trashy-ai.neocities.org/","https://github.com/Babanymous/trashy"]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","@id":"https://babanymous.github.io/trashy/#app","name":"Trashy","alternateName":"Trashy AI","url":"https://babanymous.github.io/trashy/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any (web browser); installable on Android and iPhone","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"inLanguage":["en","de","ru"],"image":"https://babanymous.github.io/trashy/og.png","description":"A free AI that sorts trash from a photo: it finds each item, draws a box around it and says which bin it goes in: plastic (yellow), paper (blue), organic (green) or general waste (black). Runs on the device, works offline once installed.","sameAs":["https://trashy-ai.neocities.org/","https://github.com/Babanymous/trashy"]}</script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/svg+xml" href="trashy-logo.svg">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
@@ -134,6 +134,8 @@ button:active{transform:scale(.98)}
 .fixp button:hover{background:var(--raised)}
 .fixp button::before{content:"";flex:none;width:8px;height:8px;border-radius:2px;background:var(--c,var(--mut))}
 .note{margin:12px 0 0;font-size:13px;line-height:20px;color:var(--mut)}
+.bins{display:flex;flex-wrap:wrap;gap:6px 16px;margin:8px 0 0;font-size:14px;line-height:20px;color:var(--ink-2)}
+.bins span::before{content:'';display:inline-block;width:10px;height:10px;margin-right:7px;border-radius:3px;background:var(--c);box-shadow:inset 0 0 0 1px rgb(127 127 127/.45);vertical-align:-1px}
 .steps2{margin:8px 0 0;padding-left:20px;color:var(--ink-2);font-size:15px}
 .steps2 li{margin:4px 0}
 .typing i{display:inline-block;width:6px;height:6px;margin:4px 2px;border-radius:50%;background:var(--mut);animation:bl 1s infinite}
@@ -571,7 +573,7 @@ en:{title:'Trashy: Trash sorting AI',lang:'Language',loading:'Loading…',
  errNet:'Couldn’t load the image engine. Reload the page to try again.',
  ready:n=>`<b>Ready</b> with ${n} categories`,readyM:n=>`<b>Ready</b> · ${n}`,loadingM:(n,p)=>`Loading ${n}…${p==null?'':' '+p+'%'}`,errSwitch:n=>`Couldn’t load ${n}`,
  switched:n=>`Now I’m ${n}. Send me a picture.`,switchFail:(n,o)=>`I couldn’t load ${n}. Check your internet and try again. I’m still ${o}.`,
- mModel:'Model',dT01:'Finds more items',sLow:'Low',sMid:'Middle',sHigh:'High',dAxel:'Fewer extra boxes',dCaracas:'Biggest model, 21 MB, slower',
+ mModel:'Model',dKage:'Four bins: yellow, blue, green, black',sLow:'Low',sMid:'Middle',sHigh:'High',dAxel:'Fewer extra boxes',dCaracas:'Biggest model, 21 MB, slower',
  greet:n=>`Hi, I’m ${n}. Send me a picture of some trash, even with a few different items, and I’ll tell you what I see.`,
  how:['How it works','You send me a picture of an item.','I look for items in it and compare each one with what I learned in training.','I draw a box around each item and tell you the category and how sure I am.'],
  sure:n=>`That’s ${n}.`,likely:n=>`Looks like ${n}.`,unsure:n=>`Hmm, maybe ${n}? I’m not sure.`,
@@ -585,7 +587,10 @@ en:{title:'Trashy: Trash sorting AI',lang:'Language',loading:'Loading…',
  liveFile:'Trashy Live needs the camera. Browsers only allow that on the website, not on a page opened as a file.',liveDenied:'I’m not allowed to use the camera. Allow the camera for this page in your browser settings and try again.',
  liveNoCam:'I can’t find a camera on this device.',liveBusy:'I couldn’t start the camera. Close other apps that use it and try again.',
  liveNoModel:'My model isn’t loaded yet. Try Trashy Live again in a moment.',liveLost:'The camera stopped, so I closed Trashy Live.',
- cats:{Paper:'Paper',Plastic:'Plastic',Glass:'Glass',Metal:'Metal',Trash:'Trash'},
+ cats:{Paper:'Paper',Plastic:'Plastic',Glass:'Glass',Metal:'Metal',Trash:'Trash',Bio:'Organic',Rest:'General waste'},
+ bins:{Plastic:'yellow bin',Paper:'blue bin',Bio:'green bin',Rest:'black bin'},
+ binsHow:'I sort into four bins: plastic and packaging into the yellow bin, paper into the blue bin, food waste into the green bin, everything else into the black bin.',
+ glassTip:'Glass isn’t in my bins: it goes to the glass container.',
  iTitle:'Put Trashy on your phone',iIntro:'Trashy then opens like an app from your home screen. After the first start it also works without internet.',
  iBtn:'Install Trashy',iDone:'Trashy is installed. You can open it from your home screen.',
  iOther:'Open this page on your phone:',
@@ -601,7 +606,7 @@ de:{title:'Trashy: KI zum Mülltrennen',lang:'Sprache',loading:'Wird geladen…'
  errNet:'Die Bilderkennung konnte nicht geladen werden. Lade die Seite neu und versuch es nochmal.',
  ready:n=>`<b>Bereit</b> mit ${n} Kategorien`,readyM:n=>`<b>Bereit</b> · ${n}`,loadingM:(n,p)=>`${n} wird geladen…${p==null?'':' '+p+'%'}`,errSwitch:n=>`${n} konnte nicht geladen werden`,
  switched:n=>`Jetzt bin ich ${n}. Schick mir ein Foto.`,switchFail:(n,o)=>`Ich konnte ${n} nicht laden. Prüfe deine Internetverbindung und versuch es nochmal. Ich bin weiterhin ${o}.`,
- mModel:'Modell',dT01:'Findet mehr Gegenstände',sLow:'Niedrig',sMid:'Mittel',sHigh:'Hoch',dAxel:'Weniger falsche Rahmen',dCaracas:'Größtes Modell, 21 MB, langsamer',
+ mModel:'Modell',dKage:'Vier Tonnen: gelb, blau, grün, schwarz',sLow:'Niedrig',sMid:'Mittel',sHigh:'Hoch',dAxel:'Weniger falsche Rahmen',dCaracas:'Größtes Modell, 21 MB, langsamer',
  greet:n=>`Hi, ich bin ${n}. Schick mir ein Foto von deinem Müll, gerne auch mit mehreren Sachen, und ich sage dir, was ich sehe.`,
  how:['So funktioniert’s','Du schickst mir ein Foto.','Ich suche die Gegenstände darauf und vergleiche jeden mit dem, was ich im Training gelernt habe.','Ich zeichne einen Rahmen um jeden Gegenstand und sage dir die Kategorie und wie sicher ich bin.'],
  sure:n=>`Das ist ${n}.`,likely:n=>`Sieht aus wie ${n}.`,unsure:n=>`Hmm, vielleicht ${n}? Ich bin mir nicht sicher.`,
@@ -615,7 +620,10 @@ de:{title:'Trashy: KI zum Mülltrennen',lang:'Sprache',loading:'Wird geladen…'
  liveFile:'Trashy Live braucht die Kamera. Browser erlauben das nur auf der Website, nicht bei einer als Datei geöffneten Seite.',liveDenied:'Ich darf die Kamera nicht benutzen. Erlaube die Kamera für diese Seite in den Browser-Einstellungen und versuch es nochmal.',
  liveNoCam:'Ich finde auf diesem Gerät keine Kamera.',liveBusy:'Ich konnte die Kamera nicht starten. Schließe andere Apps, die sie benutzen, und versuch es nochmal.',
  liveNoModel:'Mein Modell ist noch nicht geladen. Probier Trashy Live gleich nochmal.',liveLost:'Die Kamera wurde beendet, deshalb habe ich Trashy Live geschlossen.',
- cats:{Paper:'Papier',Plastic:'Plastik',Glass:'Glas',Metal:'Metall',Trash:'Restmüll'},
+ cats:{Paper:'Papier',Plastic:'Plastik',Glass:'Glas',Metal:'Metall',Trash:'Restmüll',Bio:'Bio',Rest:'Restmüll'},
+ bins:{Plastic:'Gelbe Tonne',Paper:'Blaue Tonne',Bio:'Grüne Tonne',Rest:'Schwarze Tonne'},
+ binsHow:'Ich sortiere in vier Tonnen: Plastik und Verpackungen in die Gelbe Tonne, Papier in die Blaue, Essensreste in die Grüne und alles andere in die Schwarze Tonne.',
+ glassTip:'Glas gehört in keine dieser Tonnen, sondern in den Altglascontainer.',
  iTitle:'Trashy aufs Handy holen',iIntro:'Dann öffnet sich Trashy wie eine App von deinem Startbildschirm. Nach dem ersten Start funktioniert es auch ohne Internet.',
  iBtn:'Trashy installieren',iDone:'Trashy ist installiert. Du findest es auf deinem Startbildschirm.',
  iOther:'Öffne diese Seite auf deinem Handy:',
@@ -631,7 +639,7 @@ ru:{title:'Trashy: ИИ для сортировки мусора',lang:'Язык
  errNet:'Не удалось загрузить распознавание изображений. Перезагрузите страницу и попробуйте снова.',
  ready:n=>`<b>Готов</b> · категорий: ${n}`,readyM:n=>`<b>Готов</b> · ${n}`,loadingM:(n,p)=>`Загрузка ${n}…${p==null?'':' '+p+'%'}`,errSwitch:n=>`Не удалось загрузить ${n}`,
  switched:n=>`Теперь я ${n}. Пришлите мне фото.`,switchFail:(n,o)=>`Не удалось загрузить ${n}. Проверьте интернет и попробуйте снова. Я по-прежнему ${o}.`,
- mModel:'Модель',dT01:'Находит больше предметов',sLow:'Низкий',sMid:'Средний',sHigh:'Высокий',dAxel:'Меньше лишних рамок',dCaracas:'Самая большая модель, 21 МБ, медленнее',
+ mModel:'Модель',dKage:'Четыре бака: жёлтый, синий, зелёный, чёрный',sLow:'Низкий',sMid:'Средний',sHigh:'Высокий',dAxel:'Меньше лишних рамок',dCaracas:'Самая большая модель, 21 МБ, медленнее',
  greet:n=>`Привет, я ${n}. Пришлите мне фото мусора, можно сразу с несколькими предметами, и я скажу, что вижу.`,
  how:['Как это работает','Вы отправляете мне фото.','Я ищу на нём предметы и сравниваю каждый с тем, чему научился.','Я обвожу каждый предмет рамкой и называю категорию и насколько я уверен.'],
  sure:n=>`Это ${n}.`,likely:n=>`Похоже, это ${n}.`,unsure:n=>`Хм, может быть, ${n}? Я не уверен.`,
@@ -645,7 +653,10 @@ ru:{title:'Trashy: ИИ для сортировки мусора',lang:'Язык
  liveFile:'Для Trashy Live нужна камера. Браузеры разрешают её только на сайте, а не на странице, открытой как файл.',liveDenied:'Мне не разрешено использовать камеру. Разрешите камеру для этой страницы в настройках браузера и попробуйте снова.',
  liveNoCam:'Не могу найти камеру на этом устройстве.',liveBusy:'Не удалось запустить камеру. Закройте другие приложения, которые её используют, и попробуйте снова.',
  liveNoModel:'Моя модель ещё не загрузилась. Попробуйте Trashy Live чуть позже.',liveLost:'Камера отключилась, поэтому я закрыл Trashy Live.',
- cats:{Paper:'Бумага',Plastic:'Пластик',Glass:'Стекло',Metal:'Металл',Trash:'Прочий мусор'},
+ cats:{Paper:'Бумага',Plastic:'Пластик',Glass:'Стекло',Metal:'Металл',Trash:'Прочий мусор',Bio:'Органика',Rest:'Прочий мусор'},
+ bins:{Plastic:'жёлтый бак',Paper:'синий бак',Bio:'зелёный бак',Rest:'чёрный бак'},
+ binsHow:'Я сортирую в четыре бака: пластик и упаковку в жёлтый, бумагу в синий, пищевые отходы в зелёный, всё остальное в чёрный.',
+ glassTip:'Стекло не относится к этим бакам: его относят в контейнер для стекла.',
  iTitle:'Установить Trashy на телефон',iIntro:'Trashy будет открываться как приложение с главного экрана. После первого запуска он работает и без интернета.',
  iBtn:'Установить Trashy',iDone:'Trashy установлен. Он теперь на вашем главном экране.',
  iOther:'Откройте эту страницу на телефоне:',
@@ -803,6 +814,13 @@ const greet=()=>ai(fmt('greet',botName()),'joy');
 function how(){
  const [title,...steps]=tr('how'),row=msg('ai');mood(row,'idle');
  body(row).replaceChildren(h('p',{class:'say',text:title}),h('ol',{class:'steps2'},steps.map(s=>h('li',{text:s}))));
+ if(S.det.cur?.cfg.bins)body(row).append(h('p',{class:'note',text:tr('binsHow')+' '+tr('glassTip')})); /* a four-bin model such as Kage 1 */
+}
+/* which bin each found category goes in, as coloured chips under the answer (only for models that name bins, like Kage 1) */
+function binChips(raw){
+ const bins=S.det.cur?.cfg.bins;if(!bins)return null;
+ const names=[...new Set(raw.map(d=>d.n))].filter(n=>bins[n]);
+ return names.length?h('p',{class:'bins'},names.map(n=>h('span',{style:{'--c':colorOf(n)},text:`${cat(n)} → ${(T[S.lang].bins||{})[n]||bins[n]}`}))):null;
 }
 function clearChat(){document.querySelectorAll('.m').forEach(m=>m.remove());S.load.msg=null;syncHero()}
 /* a confidence bar: {n: name (none for a plain progress bar), c: colour, p: 0..1} */
@@ -834,6 +852,7 @@ function showDetections(row,img,raw,note){
  const sum=Object.entries(counts).map(([n,k])=>fmt('count',k,n)).join(', ');
  const avg=ds.reduce((s,d)=>s+d.p,0)/ds.length;
  answer(row,{line:ds.length===1?fmt('found1',cat(raw[0].n)):fmt('foundN',ds.length,sum),m:avg>=.75?'joy':'wow',pic:annotate(img,ds),cap:tr('howSureBox'),items:ds});
+ const chips=binChips(raw);if(chips)body(row).querySelector('.say').after(chips);
  addFixes(row,img,raw);
  if(note)body(row).append(h('p',{class:'note',text:note}));
 }
@@ -870,7 +889,7 @@ function askFix(row,img,raw,i,gr,btn){
  };
  btn.setAttribute('aria-expanded','true');
  gr.after(h('div',{class:'fixp'},h('p',{text:tr('fixQ')}),h('div',null,
-  Object.keys(COLORS).filter(n=>n!==d.n).map(n=>h('button',{type:'button',style:{'--c':colorOf(n)},text:cat(n),onclick:()=>pick(n)})),
+  (S.det.cur?S.det.cur.cfg.classes:Object.keys(COLORS)).filter(n=>n!==d.n) /* the categories of the model that is in use */.map(n=>h('button',{type:'button',style:{'--c':colorOf(n)},text:cat(n),onclick:()=>pick(n)})),
   h('button',{type:'button',text:tr('fixNone'),onclick:()=>pick(null)}))));
 }
 function exportFixes(){
@@ -879,8 +898,9 @@ function exportFixes(){
 }
 
 /* ---------- Classic method (backup): MobileNet features compared with stored examples ---------- */
-const COLORS={Paper:'#7b4fd1',Plastic:'#1f9d8a',Glass:'#2f80ed',Metal:'#d99a1e',Trash:'#e4572e'};
-const colorOf=n=>COLORS[n]||((S.classic.model||[]).find(c=>c.name===n)||{}).color||'#7b7266';
+const COLORS={Paper:'#7b4fd1',Plastic:'#1f9d8a',Glass:'#2f80ed',Metal:'#d99a1e',Trash:'#e4572e',Bio:'#3a8f5c',Rest:'#3a3835'};
+/* a model can bring its own colours (Kage 1: the bin colours); otherwise the classic ones */
+const colorOf=n=>(S.det.cur?.cfg.colors||{})[n]||COLORS[n]||((S.classic.model||[]).find(c=>c.name===n)||{}).color||'#7b7266';
 function decodeQ(b64,sc){
  const bin=atob(b64),e=new Float32Array(bin.length);let n=0;
  for(let i=0;i<bin.length;i++){let v=bin.charCodeAt(i);if(v>127)v-=256;e[i]=v/sc;n+=e[i]*e[i]}
@@ -1060,15 +1080,15 @@ function annotate(img,ds){
 }
 
 /* ---------- Detector: trained D-FINE models, only the chosen one is downloaded and kept in memory ---------- */
-const DET_MODELS=[{id:'t01',name:'Trashy-0.1',dir:'models/trashy-detector/'},{id:'axel1',name:'Trashy-Axel 1.3',dir:'models/trashy-axel-1-3/'},{id:'caracas1',name:'Trashy Caracas 2',dir:'models/trashy-caracas-2/'}];
+const DET_MODELS=[{id:'kage1',name:'Trashy Kage 1',dir:'models/trashy-kage-1/'},{id:'axel1',name:'Trashy-Axel 1.3',dir:'models/trashy-axel-1-3/'},{id:'caracas1',name:'Trashy Caracas 2',dir:'models/trashy-caracas-2/'}];
 const modelById=id=>DET_MODELS.find(m=>m.id===id)||DET_MODELS[0];
 S.det.id=modelById(store.get('trashy-model')).id;
 const botName=()=>FILE?DET_MODELS[0].name:modelById(S.det.id).name;
-const DET_NOTES={t01:'dT01',axel1:'dAxel',caracas1:'dCaracas'};
+const DET_NOTES={kage1:'dKage',axel1:'dAxel',caracas1:'dCaracas'};
 function markDetMenu(){
  const sl=$('detSlider'),i=Math.max(0,DET_MODELS.findIndex(m=>m.id===S.det.id));
  if(sl){sl.setAttribute('value',i);sl.setAttribute('label',tr('mModel'))}
- $('detNote').textContent=tr(DET_NOTES[S.det.id]||'dT01');
+ $('detNote').textContent=tr(DET_NOTES[S.det.id]||'dKage');
 }
 /* picking happens when the thumb is let go (or with the arrow keys), so a fast drag across does not load every model */
 function slideTo(i){const m=DET_MODELS[i];if(m&&m.id!==S.det.id){pickDetector(m.id);setTimeout(()=>menu(false),650)}}

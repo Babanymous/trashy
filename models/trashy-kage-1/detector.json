@@ -1,0 +1,162 @@
+{
+ "name": "Trashy Kage 1",
+ "format": "trashy-dfine-v1",
+ "version": 1,
+ "base": "ustc-community/dfine-nano-coco",
+ "classes": [
+  "Plastic",
+  "Paper",
+  "Bio",
+  "Rest"
+ ],
+ "bins": {
+  "Plastic": "Gelbe Tonne",
+  "Paper": "Blaue Tonne",
+  "Bio": "Grüne Tonne",
+  "Rest": "Schwarze Tonne"
+ },
+ "colors": {
+  "Plastic": "#f2c230",
+  "Paper": "#2b6cc4",
+  "Bio": "#3a8f5c",
+  "Rest": "#3a3835"
+ },
+ "not_in_any_bin": "glass and batteries: their boxes were removed from the training data, so the model ignores them",
+ "input": 640,
+ "preprocess": "stretch to 640x640, RGB, divide by 255",
+ "outputs": [
+  "logits (sigmoid per class)",
+  "pred_boxes (cx, cy, w, h, 0..1)"
+ ],
+ "threshold": 0.55,
+ "thresholds": {
+  "Plastic": 0.55,
+  "Paper": 0.55,
+  "Bio": 0.65,
+  "Rest": 0.55
+ },
+ "webgpu": true,
+ "weights": "float16",
+ "recipe": {
+  "epochs": 24,
+  "polish_epochs": 4,
+  "lr": 0.0001,
+  "polish_lr": 1e-05,
+  "batch": 16,
+  "repeat_t": 0.5,
+  "max_per_dataset": 3000
+ },
+ "data": {
+  "bower test": 358,
+  "bower train": 1095,
+  "dmedhi test": 281,
+  "dmedhi train": 2292,
+  "roboflow-gc3 test": 800,
+  "roboflow-gc3 train": 3542,
+  "taco test": 75,
+  "taco train": 382,
+  "trashnet test": 312,
+  "trashnet train": 1703
+ },
+ "metrics": {
+  "bower": {
+   "items": 453,
+   "items_found": 0.854,
+   "items_right": 0.766,
+   "extra_boxes_per_photo": 0.223,
+   "per_bin_right": {
+    "Plastic": 0.764,
+    "Paper": 0.778,
+    "Rest": 0.0
+   },
+   "mAP50": 0.528
+  },
+  "dmedhi": {
+   "items": 430,
+   "items_found": 0.781,
+   "items_right": 0.7,
+   "extra_boxes_per_photo": 0.249,
+   "per_bin_right": {
+    "Plastic": 0.797,
+    "Paper": 0.741,
+    "Rest": 0.333
+   },
+   "mAP50": 0.694
+  },
+  "roboflow-gc3": {
+   "items": 1440,
+   "items_found": 0.758,
+   "items_right": 0.649,
+   "extra_boxes_per_photo": 0.158,
+   "per_bin_right": {
+    "Plastic": 0.728,
+    "Paper": 0.568,
+    "Bio": 0.5
+   },
+   "mAP50": 0.603
+  },
+  "taco": {
+   "items": 218,
+   "items_found": 0.436,
+   "items_right": 0.326,
+   "extra_boxes_per_photo": 0.333,
+   "per_bin_right": {
+    "Plastic": 0.438,
+    "Paper": 0.095,
+    "Rest": 0.045
+   },
+   "mAP50": 0.236
+  },
+  "trashnet": {
+   "items": 312,
+   "items_found": 0.862,
+   "items_right": 0.833,
+   "extra_boxes_per_photo": 0.106,
+   "per_bin_right": {
+    "Plastic": 0.882,
+    "Paper": 0.801,
+    "Rest": 0.792
+   },
+   "mAP50": 0.837
+  },
+  "all": {
+   "items": 2853,
+   "items_found": 0.763,
+   "items_right": 0.671,
+   "extra_boxes_per_photo": 0.183,
+   "per_bin_right": {
+    "Plastic": 0.728,
+    "Paper": 0.639,
+    "Bio": 0.5,
+    "Rest": 0.319
+   },
+   "mAP50": 0.541
+  }
+ },
+ "compared_with_trashy_0_1": {
+  "photos": 800,
+  "note": "Bio items left out; Trashy-0.1 classes mapped to bins (Metal -> Plastic, Trash -> Rest, Glass ignored)",
+  "trashy_0_1": {
+   "items": 1271,
+   "items_found": 0.77,
+   "items_right": 0.644,
+   "extra_boxes_per_photo": 0.391,
+   "per_bin_right": {
+    "Plastic": 0.708,
+    "Paper": 0.569,
+    "Rest": 0.536
+   }
+  },
+  "kage_1": {
+   "items": 1271,
+   "items_found": 0.768,
+   "items_right": 0.667,
+   "extra_boxes_per_photo": 0.181,
+   "per_bin_right": {
+    "Plastic": 0.736,
+    "Paper": 0.62,
+    "Rest": 0.304
+   }
+  }
+ }
+}
