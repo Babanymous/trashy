@@ -170,8 +170,8 @@ button:active{transform:scale(.98)}
 #menu button:hover{background:var(--raised)}
 #detMenu{display:grid;gap:2px;border-top:1px solid var(--line);margin-top:4px;padding-top:4px}
 #detMenu p{margin:8px 12px 4px;font-size:12px;line-height:16px;color:var(--mut)}
-/* the model slider (Sakuga VFX): low is Kage 1, middle Axel, high Caracas */
-:root{--sk-card:var(--surface);--sk-ink:var(--ink);--sk-pri:var(--accent);--sk-acc:var(--accent-ink);--sk-bw:2px;--sk-slider-width:100%}
+/* the model slider (Trashy FX): low is Kage 1, middle Axel, high Caracas */
+:root{--fx-card:var(--surface);--fx-ink:var(--ink);--fx-pri:var(--accent);--fx-acc:var(--accent-ink);--fx-bw:2px;--fx-slider-width:auto}
 #detSlider{display:block;margin:34px 28px 0}
 #detMenu .scale{position:relative;height:20px;margin:2px 28px 0;font:400 11px/20px var(--mono);color:var(--mut)}
 #detMenu .scale span{position:absolute;top:0;transform:translateX(-50%);white-space:nowrap;cursor:pointer}
@@ -504,9 +504,7 @@ dialog[open]::backdrop{background:rgb(22 21 19/.5)}
 <g class="ax-dec d-s" fill="#8a847a"><path class="ax-sp" d="M110 112l4 10 10 4-10 4-4 10-4-10-10-4 10-4z"/><path class="ax-sp ax-sp2" d="M292 100l3 8 8 3-8 3-3 8-3-8-8-3 8-3z"/></g>
 </svg>
 </template>
-<script src="sakuga/core.js"></script>
-<script src="sakuga/trashy-fx.js"></script>
-<script src="sakuga/slider.js"></script>
+<script src="fx/trashy-fx.js"></script>
 <script>
 'use strict';
 /* Trashy app. Sections: helpers · storage · state · languages · status · axolotl · chat · classic method · detector · photos · menu · install · offline */

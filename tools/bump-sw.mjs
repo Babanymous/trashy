@@ -7,7 +7,7 @@ import { join, relative, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
-const KEEP = ['lib', 'models', 'fonts', 'icons', 'svg', 'sakuga', 'image-model.js', 'example.jpg', 'manifest.webmanifest'];
+const KEEP = ['lib', 'models', 'fonts', 'icons', 'svg', 'fx', 'image-model.js', 'example.jpg', 'manifest.webmanifest'];
 
 const files = [];
 const walk = (p) => statSync(p).isDirectory() ? readdirSync(p).sort().forEach((n) => walk(join(p, n))) : files.push(p);

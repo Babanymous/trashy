@@ -32,7 +32,7 @@ The app is available in English, German and Russian (picked from the browser lan
 | `tools/bump-sw.mjs` | Sets `VERSION` in `sw.js` from the contents of the models, libraries and fonts |
 | `svg/`, `trashy-logo.svg` | Mascot and logo |
 | `fonts/` | Onest and JetBrains Mono (SIL Open Font License) |
-| `sakuga/` | Button and slider reactions: `core.js` and `slider.js` are [Sakuga VFX](https://github.com/finktheartist/sakuga-vfx) by Justin Finkelman (MIT, see `sakuga/LICENSE`); `trashy-fx.js` recolours them and adds the button reactions and the model slider. The about page has its own copy in `about/sakuga/` |
+| `fx/trashy-fx.js` | Trashy's own button and slider effects, no libraries: buttons squash and bounce on springs, the main buttons get an impact (inverted flash, burst behind the button, shards, clouds, a “ドン!” word, smoke rings), and `<trashy-model-slider>` is the model slider with named stops (keyboard and screen-reader friendly). “Reduce motion” turns the effects off. The about page has its own copy in `about/fx/` |
 | `privacy.html`, `terms.html`, `impressum.html` | Legal pages |
 
 ## Retrain the detector
