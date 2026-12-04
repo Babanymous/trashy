@@ -170,7 +170,7 @@ button:active{transform:scale(.98)}
 #menu button:hover{background:var(--raised)}
 #detMenu{display:grid;gap:2px;border-top:1px solid var(--line);margin-top:4px;padding-top:4px}
 #detMenu p{margin:8px 12px 4px;font-size:12px;line-height:16px;color:var(--mut)}
-/* the model slider (Trashy FX): low is Kage 1, middle Hikari 1, high Caracas */
+/* the model slider (Trashy FX): low is Kage 1, middle Hikari 2, high Caracas */
 :root{--fx-card:var(--surface);--fx-ink:var(--ink);--fx-pri:var(--accent);--fx-acc:var(--accent-ink);--fx-bw:2px;--fx-slider-width:auto}
 #detSlider{display:block;margin:34px 28px 0}
 #detMenu .scale{position:relative;height:20px;margin:2px 28px 0;font:400 11px/20px var(--mono);color:var(--mut)}
@@ -1078,11 +1078,11 @@ function annotate(img,ds){
 }
 
 /* ---------- Detector: trained D-FINE models, only the chosen one is downloaded and kept in memory ---------- */
-const DET_MODELS=[{id:'kage1',name:'Trashy Kage 1',dir:'models/trashy-kage-1/'},{id:'hikari1',name:'Trashy Hikari 1',dir:'models/trashy-hikari-1/'},{id:'caracas1',name:'Trashy Caracas 2',dir:'models/trashy-caracas-2/'}];
-const modelById=id=>DET_MODELS.find(m=>m.id===id)||DET_MODELS[0];
+const DET_MODELS=[{id:'kage1',name:'Trashy Kage 1',dir:'models/trashy-kage-1/'},{id:'hikari2',name:'Trashy Hikari 2',dir:'models/trashy-hikari-2/'},{id:'caracas1',name:'Trashy Caracas 2',dir:'models/trashy-caracas-2/'}];
+const modelById=id=>DET_MODELS.find(m=>m.id===(id==='hikari1'?'hikari2':id))||DET_MODELS[0]; /* Hikari 2 replaced Hikari 1 */
 S.det.id=modelById(store.get('trashy-model')).id;
 const botName=()=>FILE?DET_MODELS[0].name:modelById(S.det.id).name;
-const DET_NOTES={kage1:'dKage',hikari1:'dHikari',caracas1:'dCaracas'};
+const DET_NOTES={kage1:'dKage',hikari2:'dHikari',caracas1:'dCaracas'};
 function markDetMenu(){
  const sl=$('detSlider'),i=Math.max(0,DET_MODELS.findIndex(m=>m.id===S.det.id));
  if(sl){sl.setAttribute('value',i);sl.setAttribute('label',tr('mModel'));

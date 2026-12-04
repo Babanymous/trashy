@@ -1,0 +1,221 @@
+{
+ "name": "Trashy Hikari 2",
+ "format": "trashy-dfine-v1",
+ "version": 1,
+ "base": "ustc-community/dfine-small-coco",
+ "classes": [
+  "Plastic",
+  "Paper",
+  "Bio",
+  "Rest"
+ ],
+ "bins": {
+  "Plastic": "Gelbe Tonne",
+  "Paper": "Blaue Tonne",
+  "Bio": "Grüne Tonne",
+  "Rest": "Schwarze Tonne"
+ },
+ "colors": {
+  "Plastic": "#f2c230",
+  "Paper": "#2b6cc4",
+  "Bio": "#3a8f5c",
+  "Rest": "#3a3835"
+ },
+ "not_in_any_bin": "glass and batteries: their boxes were removed from the training data, so the model ignores them",
+ "input": 640,
+ "preprocess": "stretch to 640x640, RGB, divide by 255",
+ "outputs": [
+  "logits (sigmoid per class)",
+  "pred_boxes (cx, cy, w, h, 0..1)"
+ ],
+ "threshold": 0.525,
+ "thresholds": {
+  "Plastic": 0.625,
+  "Paper": 0.65,
+  "Bio": 0.525,
+  "Rest": 0.675
+ },
+ "webgpu": true,
+ "weights": "float16",
+ "recipe": {
+  "start_from": "Trashy Hikari 1",
+  "epochs": 16,
+  "polish_epochs": 3,
+  "lr": 5e-05,
+  "polish_lr": 5e-06,
+  "batch": 16,
+  "repeat_t": 0.5,
+  "max_per_dataset": null,
+  "pseudo_labels": 0.8,
+  "ema": 0.9998,
+  "extra_target": 0.15,
+  "min_found": 0.8
+ },
+ "data": {
+  "bower test": 358,
+  "bower train": 1095,
+  "dmedhi test": 281,
+  "dmedhi train": 2358,
+  "mrs test": 752,
+  "mrs train": 7370,
+  "roboflow-gc3 test": 800,
+  "roboflow-gc3 train": 5660,
+  "taco test": 75,
+  "taco train": 382,
+  "trashnet test": 312,
+  "trashnet train": 1703
+ },
+ "metrics": {
+  "bower": {
+   "items": 453,
+   "items_found": 0.87,
+   "items_right": 0.748,
+   "extra_boxes_per_photo": 0.212,
+   "per_bin_right": {
+    "Plastic": 0.764,
+    "Paper": 0.714,
+    "Rest": 0.0
+   },
+   "mAP50": 0.537
+  },
+  "dmedhi": {
+   "items": 430,
+   "items_found": 0.763,
+   "items_right": 0.705,
+   "extra_boxes_per_photo": 0.139,
+   "per_bin_right": {
+    "Plastic": 0.786,
+    "Paper": 0.764,
+    "Rest": 0.333
+   },
+   "mAP50": 0.73
+  },
+  "mrs": {
+   "items": 1316,
+   "items_found": 0.769,
+   "items_right": 0.651,
+   "extra_boxes_per_photo": 0.229,
+   "per_bin_right": {
+    "Plastic": 0.591,
+    "Paper": 0.529,
+    "Bio": 0.644,
+    "Rest": 0.711
+   },
+   "mAP50": 0.751
+  },
+  "roboflow-gc3": {
+   "items": 1440,
+   "items_found": 0.746,
+   "items_right": 0.703,
+   "extra_boxes_per_photo": 0.07,
+   "per_bin_right": {
+    "Plastic": 0.718,
+    "Paper": 0.686,
+    "Bio": 0.75
+   },
+   "mAP50": 0.652
+  },
+  "taco": {
+   "items": 218,
+   "items_found": 0.45,
+   "items_right": 0.349,
+   "extra_boxes_per_photo": 0.227,
+   "per_bin_right": {
+    "Plastic": 0.477,
+    "Paper": 0.095,
+    "Rest": 0.023
+   },
+   "mAP50": 0.274
+  },
+  "trashnet": {
+   "items": 312,
+   "items_found": 0.875,
+   "items_right": 0.84,
+   "extra_boxes_per_photo": 0.058,
+   "per_bin_right": {
+    "Plastic": 0.921,
+    "Paper": 0.807,
+    "Rest": 0.625
+   },
+   "mAP50": 0.874
+  },
+  "all": {
+   "items": 4169,
+   "items_found": 0.763,
+   "items_right": 0.683,
+   "extra_boxes_per_photo": 0.147,
+   "per_bin_right": {
+    "Plastic": 0.701,
+    "Paper": 0.693,
+    "Bio": 0.646,
+    "Rest": 0.634
+   },
+   "mAP50": 0.791
+  }
+ },
+ "goals": {
+  "bower": {
+   "found": false,
+   "right": false,
+   "extra": false
+  },
+  "dmedhi": {
+   "found": false,
+   "right": false,
+   "extra": true
+  },
+  "mrs": {
+   "found": false,
+   "right": false,
+   "extra": false
+  },
+  "roboflow-gc3": {
+   "found": false,
+   "right": false,
+   "extra": true
+  },
+  "taco": {
+   "found": false,
+   "right": false,
+   "extra": false
+  },
+  "trashnet": {
+   "found": false,
+   "right": true,
+   "extra": true
+  },
+  "all": {
+   "found": false,
+   "right": false,
+   "extra": true
+  }
+ },
+ "compared_with_hikari_1": {
+  "photos": 800,
+  "note": "same four bins; each model with its own confidence levels",
+  "hikari_1": {
+   "items": 1247,
+   "items_found": 0.724,
+   "items_right": 0.628,
+   "extra_boxes_per_photo": 0.18,
+   "per_bin_right": {
+    "Plastic": 0.624,
+    "Paper": 0.712,
+    "Bio": 0.5,
+    "Rest": 0.533
+   }
+  },
+  "hikari_2": {
+   "items": 1247,
+   "items_found": 0.74,
+   "items_right": 0.654,
+   "extra_boxes_per_photo": 0.158,
+   "per_bin_right": {
+    "Plastic": 0.67,
+    "Paper": 0.705,
+    "Bio": 0.577,
+    "Rest": 0.56
+   }
+  }
+ }
+}
