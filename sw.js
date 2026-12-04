@@ -3,7 +3,7 @@
    Everything else (models, libraries, fonts) is saved the first time it loads and then used from the phone.
    VERSION must change whenever a model or library file changes, so phones fetch the new files:
    run `node tools/bump-sw.mjs` before publishing (it sets VERSION from the files' contents). */
-const VERSION = 'trashy-8ab2f0682f';
+const VERSION = 'trashy-6b5c813509';
 const CORE = ['./', 'index.html', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/apple-touch-icon.png'];
 
 /* Several processor cores make the model 2-3x faster, but browsers only allow that on a "cross-origin isolated" page,

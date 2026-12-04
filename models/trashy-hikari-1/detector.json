@@ -1,0 +1,179 @@
+{
+ "name": "Trashy Hikari 1",
+ "format": "trashy-dfine-v1",
+ "version": 1,
+ "base": "ustc-community/dfine-small-coco",
+ "classes": [
+  "Plastic",
+  "Paper",
+  "Bio",
+  "Rest"
+ ],
+ "bins": {
+  "Plastic": "Gelbe Tonne",
+  "Paper": "Blaue Tonne",
+  "Bio": "Grüne Tonne",
+  "Rest": "Schwarze Tonne"
+ },
+ "colors": {
+  "Plastic": "#f2c230",
+  "Paper": "#2b6cc4",
+  "Bio": "#3a8f5c",
+  "Rest": "#3a3835"
+ },
+ "not_in_any_bin": "glass and batteries: their boxes were removed from the training data, so the model ignores them",
+ "input": 640,
+ "preprocess": "stretch to 640x640, RGB, divide by 255",
+ "outputs": [
+  "logits (sigmoid per class)",
+  "pred_boxes (cx, cy, w, h, 0..1)"
+ ],
+ "threshold": 0.6,
+ "thresholds": {
+  "Plastic": 0.6,
+  "Paper": 0.6,
+  "Bio": 0.75,
+  "Rest": 0.7
+ },
+ "webgpu": true,
+ "weights": "float16",
+ "recipe": {
+  "epochs": 24,
+  "polish_epochs": 4,
+  "lr": 0.0001,
+  "polish_lr": 1e-05,
+  "batch": 16,
+  "repeat_t": 0.5,
+  "max_per_dataset": 4000
+ },
+ "data": {
+  "bower test": 358,
+  "bower train": 1095,
+  "dmedhi test": 281,
+  "dmedhi train": 2358,
+  "mrs test": 752,
+  "mrs train": 3179,
+  "roboflow-gc3 test": 800,
+  "roboflow-gc3 train": 4301,
+  "taco test": 75,
+  "taco train": 382,
+  "trashnet test": 312,
+  "trashnet train": 1703
+ },
+ "metrics": {
+  "bower": {
+   "items": 453,
+   "items_found": 0.863,
+   "items_right": 0.731,
+   "extra_boxes_per_photo": 0.209,
+   "per_bin_right": {
+    "Plastic": 0.739,
+    "Paper": 0.714,
+    "Rest": 0.0
+   },
+   "mAP50": 0.539
+  },
+  "dmedhi": {
+   "items": 430,
+   "items_found": 0.753,
+   "items_right": 0.705,
+   "extra_boxes_per_photo": 0.149,
+   "per_bin_right": {
+    "Plastic": 0.759,
+    "Paper": 0.776,
+    "Rest": 0.377
+   },
+   "mAP50": 0.748
+  },
+  "mrs": {
+   "items": 1316,
+   "items_found": 0.739,
+   "items_right": 0.599,
+   "extra_boxes_per_photo": 0.234,
+   "per_bin_right": {
+    "Plastic": 0.52,
+    "Paper": 0.52,
+    "Bio": 0.601,
+    "Rest": 0.66
+   },
+   "mAP50": 0.696
+  },
+  "roboflow-gc3": {
+   "items": 1440,
+   "items_found": 0.742,
+   "items_right": 0.699,
+   "extra_boxes_per_photo": 0.079,
+   "per_bin_right": {
+    "Plastic": 0.702,
+    "Paper": 0.698,
+    "Bio": 0.25
+   },
+   "mAP50": 0.66
+  },
+  "taco": {
+   "items": 218,
+   "items_found": 0.431,
+   "items_right": 0.321,
+   "extra_boxes_per_photo": 0.2,
+   "per_bin_right": {
+    "Plastic": 0.431,
+    "Paper": 0.095,
+    "Rest": 0.045
+   },
+   "mAP50": 0.263
+  },
+  "trashnet": {
+   "items": 312,
+   "items_found": 0.885,
+   "items_right": 0.853,
+   "extra_boxes_per_photo": 0.09,
+   "per_bin_right": {
+    "Plastic": 0.89,
+    "Paper": 0.857,
+    "Rest": 0.625
+   },
+   "mAP50": 0.853
+  },
+  "all": {
+   "items": 4169,
+   "items_found": 0.75,
+   "items_right": 0.663,
+   "extra_boxes_per_photo": 0.155,
+   "per_bin_right": {
+    "Plastic": 0.667,
+    "Paper": 0.706,
+    "Bio": 0.594,
+    "Rest": 0.598
+   },
+   "mAP50": 0.764
+  }
+ },
+ "compared_with_kage_1": {
+  "photos": 800,
+  "note": "same four bins; each model with its own confidence levels",
+  "kage_1": {
+   "items": 1247,
+   "items_found": 0.691,
+   "items_right": 0.509,
+   "extra_boxes_per_photo": 0.318,
+   "per_bin_right": {
+    "Plastic": 0.65,
+    "Paper": 0.646,
+    "Bio": 0.096,
+    "Rest": 0.089
+   }
+  },
+  "hikari": {
+   "items": 1247,
+   "items_found": 0.723,
+   "items_right": 0.627,
+   "extra_boxes_per_photo": 0.179,
+   "per_bin_right": {
+    "Plastic": 0.622,
+    "Paper": 0.712,
+    "Bio": 0.5,
+    "Rest": 0.533
+   }
+  }
+ }
+}

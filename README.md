@@ -9,7 +9,7 @@ A small AI that sorts trash from a photo. It runs entirely in the browser: pictu
 1. A trained object detector ([D-FINE nano](https://github.com/Peterande/D-FINE), Apache-2.0, fine-tuned on trash photos) finds every item in the photo, draws a box around it and names its category. It runs with [ONNX Runtime Web](https://onnxruntime.ai) on the phone's graphics chip (WebGPU) when the browser has one, otherwise on the processor (up to 4 cores). A photo takes well under a second on the graphics chip and about 1–3 seconds on the processor. Add `?gpu=0` to the address to force the processor.
 2. If the detector can't load (for example when `index.html` is opened straight from disk), Trashy falls back to the classic method: [MobileNet v2](https://github.com/tensorflow/tfjs-models/tree/master/mobilenet) (TensorFlow.js) fingerprints each part of the photo, and the fingerprint is compared with ~8,000 stored examples.
 
-Categories of the default model, Trashy Kage 1: the four German bins, **Plastic** (Gelbe Tonne: plastic, metal, drink cartons), **Paper** (Blaue Tonne), **Bio** (Grüne Tonne: food waste) and **Rest** (Schwarze Tonne). Glass and batteries belong in none of these bins, so Kage 1 was trained to ignore them. The other two models (Axel 1.3, Caracas 2) and the classic method use the older categories **Paper, Plastic, Glass, Metal, Trash**.
+Categories of the default model, Trashy Kage 1: the four German bins, **Plastic** (Gelbe Tonne: plastic, metal, drink cartons), **Paper** (Blaue Tonne), **Bio** (Grüne Tonne: food waste) and **Rest** (Schwarze Tonne). Glass and batteries belong in none of these bins, so Kage 1 was trained to ignore them. Trashy Hikari 1 uses the same four bins. Trashy Caracas 2 and the classic method use the older categories **Paper, Plastic, Glass, Metal, Trash**.
 
 The app is available in English, German and Russian (picked from the browser language, or with `?lang=en|de|ru`), and can be installed on a phone from the menu.
 
@@ -19,12 +19,13 @@ The app is available in English, German and Russian (picked from the browser lan
 |---|---|
 | `index.html` | The app |
 | `models/trashy-kage-1/` | The default detector, Trashy Kage 1: four bins (`model.onnx`, 8 MB, and `detector.json` with the bins, their colours, confidence levels and test results). It replaces Trashy-0.1 |
-| `models/trashy-axel-1-3/` | A second detector, Trashy-Axel 1.3: stricter, so fewer extra boxes but fewer items found. Chosen in the ⋯ menu and only downloaded when picked |
-| `models/trashy-caracas-2/` | A third detector, Trashy Caracas 2: the biggest model (D-FINE small, 21 MB, about two to three times slower per photo on the processor), trained with the most photos. Chosen in the ⋯ menu and only downloaded when picked |
+| `models/trashy-hikari-1/` | A second detector, Trashy Hikari 1: the same four bins with D-FINE small (21 MB), trained with more photos, including MRS. The most accurate model, above all for Bio and Rest. Chosen in the ⋯ menu and only downloaded when picked. It replaces Trashy-Axel 1.3 |
+| `models/trashy-caracas-2/` | A third detector, Trashy Caracas 2: the older five categories (D-FINE small, 21 MB, about two to three times slower per photo on the processor). Chosen in the ⋯ menu and only downloaded when picked |
 | `image-model.js` | Stored examples for the classic method (~3.4 MB) |
 | `image-trainer.html` | Tool for training a classic model from your own photos |
 | `lib/` | TensorFlow.js and MobileNet code; `lib/ort/` is ONNX Runtime Web 1.31.1: `ort.wasm.min.js` (processor) and `ort.webgpu.min.js` with the `asyncify` files (graphics chip, only loaded when the device has one) |
 | `train-trashy-kage-1.ipynb` | Google Colab notebook that trains Trashy Kage 1: four German bins (Plastic → Gelbe Tonne, Paper → Blaue Tonne, Bio → Grüne Tonne, Rest → Schwarze Tonne), compared with Trashy-0.1 on the same photos |
+| `train-trashy-hikari.ipynb` | Google Colab notebook that trains Trashy Hikari: the same four bins with D-FINE small (more accurate, 21 MB), more data including MRS, compared with Kage 1 on the same photos |
 | `train-trashy-detector.ipynb` | The older Colab notebook for the five-category detectors (Trashy-0.1, Axel, Caracas) |
 | `models/mobilenet_v2_100_224/` | MobileNet weights (`model-packed.js` is used when `index.html` is opened from disk) |
 | `manifest.webmanifest`, `icons/` | Lets people install Trashy on their phone (Android and iPhone) |
@@ -70,9 +71,23 @@ Measured on test photos the model was not trained on. "Found and right" means th
 
 Right bin per bin: Plastic 73%, Paper 64%, Bio 50%, Rest 32%. Bio and Rest are the weakest: Bio was learned mostly from photos of fresh fruit and vegetables, and Rest from fewer than 1,000 boxes; photos of real food waste and general waste are the next step. On the same 800 unseen photos (Bio items left out, Trashy-0.1's categories mapped to bins) Trashy-0.1 found 77.0% and got 64.4% into the right bin with 0.39 wrong extra boxes per photo; Kage 1 found 76.8%, got 66.7% right and drew 0.18 wrong extra boxes.
 
+**Trashy Hikari 1** (four bins, D-FINE small, with its own confidence level per bin):
+
+| Test set | Photos | Items found | Found and right bin | Wrong extra boxes per photo |
+|---|---|---|---|---|
+| Bower real-home photos | 358 | 86.3% | 73.1% | 0.21 |
+| dmedhi test photos | 281 | 75.3% | 70.5% | 0.15 |
+| MRS (mixed household waste) | 752 | 73.9% | 59.9% | 0.23 |
+| Garbage Classification 3 | 800 | 74.2% | 69.9% | 0.08 |
+| TrashNet (one item, plain background) | 312 | 88.5% | 85.3% | 0.09 |
+| TACO (litter outdoors) | 75 | 43.1% | 32.1% | 0.20 |
+| All | 2,578 | 75.0% | 66.3% | 0.15 |
+
+Right bin per bin: Plastic 67%, Paper 71%, Bio 59%, Rest 60%. On the same 800 unseen photos with all four bins (MRS photos included, which Kage 1 never saw in training), Kage 1 found 69.1% and got 50.9% into the right bin (Bio 10%, Rest 9%) with 0.32 wrong extra boxes per photo; Hikari 1 found 72.3% and got 62.7% right (Bio 50%, Rest 53%) with 0.18. On the datasets both were trained on they score about the same. Rest in home photos (Bower) is still its weak spot.
+
 Trashy-0.1 (five categories, its own lower confidence level, so it finds more items but also draws more wrong boxes), as measured before: Bower 92.1% found, 76.0% right; dmedhi 89.1% / 77.6%; TrashNet 97.9% / 91.8%; TACO 55.2% / 34.1%. Its files are no longer in the app.
 
-Trashy-Axel 1.3 with its own confidence levels: Bower 83.5% found, 69.8% right; dmedhi 73.7% found, 66.0% right; about 0.1 wrong extra boxes per photo. It is the fourth training round and replaces Trashy-Axel 1 and 1.2; the three measure about the same.
+Trashy-Axel 1.3 (five categories, replaced by Hikari 1, files no longer in the app): Bower 83.5% found, 69.8% right; dmedhi 73.7% found, 66.0% right; about 0.1 wrong extra boxes per photo.
 
 Trashy Caracas 2 (D-FINE small) with its own confidence levels: Bower 83.3% found, 69.4% right, 0.09 wrong extra boxes per photo; dmedhi 79.3% found, 71.1% right, 0.13 wrong extra boxes per photo. It continues Trashy Caracas 1 with about 6,000 more training photos and replaces it.
 
