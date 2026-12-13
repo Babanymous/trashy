@@ -24,22 +24,22 @@ The app is available in English, German and Russian (picked from the browser lan
 | `image-model.js` | Stored examples for the classic method (~3.4 MB) |
 | `image-trainer.html` | Tool for training a classic model from your own photos |
 | `lib/` | TensorFlow.js and MobileNet code; `lib/ort/` is ONNX Runtime Web 1.31.1: `ort.wasm.min.js` (processor) and `ort.webgpu.min.js` with the `asyncify` files (graphics chip, only loaded when the device has one) |
-| `train-trashy-kage-1.ipynb` | Google Colab notebook that trains Trashy Kage 1: four German bins (Plastic → Gelbe Tonne, Paper → Blaue Tonne, Bio → Grüne Tonne, Rest → Schwarze Tonne), compared with Trashy-0.1 on the same photos |
-| `train-trashy-hikari.ipynb` | Google Colab notebook that trains Trashy Hikari: the same four bins with D-FINE small (more accurate, 21 MB), more data including MRS, compared with Kage 1 on the same photos |
-| `train-trashy-hikari-2.ipynb` | Google Colab notebook for Trashy Hikari 2: continues from Hikari 1 with every training photo, fills in boxes for unlabelled items (pseudo-labels), smoothed weights (EMA), and picks the confidence levels for the goals (90% found, 80% right bin, as few extra boxes as possible). It reports which goals were reached and compares with Hikari 1 |
-| `train-trashy-detector.ipynb` | The older Colab notebook for the five-category detectors (Trashy-0.1, Axel, Caracas) |
+| `training/train-trashy-kage-1.ipynb` | Google Colab notebook that trains Trashy Kage 1: four German bins (Plastic → Gelbe Tonne, Paper → Blaue Tonne, Bio → Grüne Tonne, Rest → Schwarze Tonne), compared with Trashy-0.1 on the same photos |
+| `training/train-trashy-hikari.ipynb` | Google Colab notebook that trains Trashy Hikari: the same four bins with D-FINE small (more accurate, 21 MB), more data including MRS, compared with Kage 1 on the same photos |
+| `training/train-trashy-hikari-2.ipynb` | Google Colab notebook for Trashy Hikari 2: continues from Hikari 1 with every training photo, fills in boxes for unlabelled items (pseudo-labels), smoothed weights (EMA), and picks the confidence levels for the goals (90% found, 80% right bin, as few extra boxes as possible). It reports which goals were reached and compares with Hikari 1 |
+| `training/train-trashy-detector.ipynb` | The older Colab notebook for the five-category detectors (Trashy-0.1, Axel, Caracas) |
 | `models/mobilenet_v2_100_224/` | MobileNet weights (`model-packed.js` is used when `index.html` is opened from disk) |
 | `manifest.webmanifest`, `icons/` | Lets people install Trashy on their phone (Android and iPhone) |
 | `sw.js` | Offline support: saves the app and models on the phone after the first visit. It also adds the headers that let the model use several processor cores. **Run `node tools/bump-sw.mjs` before publishing**: it changes `VERSION` when a model or library file changed, or installed copies keep the old files |
 | `tools/bump-sw.mjs` | Sets `VERSION` in `sw.js` from the contents of the models, libraries and fonts |
 | `svg/`, `trashy-logo.svg` | Mascot and logo |
 | `fonts/` | Onest and JetBrains Mono (SIL Open Font License) |
-| `fx/trashy-fx.js` | Trashy's own button and slider effects, no libraries: buttons squash and bounce on springs, the main buttons get an impact (inverted flash, burst behind the button, shards, clouds, a “ドン!” word, smoke rings), and `<trashy-model-slider>` is the model slider with named stops (keyboard and screen-reader friendly). “Reduce motion” turns the effects off. The about page has its own copy in `about/fx/` |
+| `fx/trashy-fx.js` | Trashy's own button and slider effects, no libraries: buttons squash and bounce on springs, the main buttons get an impact (inverted flash, burst behind the button, shards, clouds, a “ドン!” word, smoke rings), and `<trashy-model-slider>` is the model slider with named stops (keyboard and screen-reader friendly). “Reduce motion” turns the effects off. The about page (hosted separately) has its own copy |
 | `privacy.html`, `terms.html`, `impressum.html` | Legal pages |
 
 ## Retrain the detector
 
-1. Open [`train-trashy-kage-1.ipynb` in Google Colab](https://colab.research.google.com/github/Babanymous/trashy/blob/main/train-trashy-kage-1.ipynb).
+1. Open [`training/train-trashy-kage-1.ipynb` in Google Colab](https://colab.research.google.com/github/Babanymous/trashy/blob/main/training/train-trashy-kage-1.ipynb).
 2. **Runtime → Change runtime type → L4 GPU** (A100 is faster), then **Runtime → Run all** (about 20 minutes for the data and 2 hours of training on an L4). With *Save to Google Drive* on, a disconnect loses nothing: run all again and training continues.
 3. Cell 5 compares the new model with Trashy-0.1 on the same unseen photos. Unzip the downloaded `trashy-kage-1.zip` into `models/trashy-kage-1/`, then run `node tools/bump-sw.mjs`.
 
