@@ -95,10 +95,7 @@ button:active{transform:scale(.98)}
 @keyframes pop{from{opacity:0;transform:translateY(8px)}}
 .m.user{justify-content:flex-end}
 /* the axolotl is white: a deeper tint behind it and a firmer outline keep it readable on the light page */
-.av{flex:none;width:40px;height:40px;border-radius:50%;background:color-mix(in srgb,var(--accent) 34%,var(--raised));border:1px solid var(--line-2);overflow:hidden}
 .av .ax,#heroAx .ax,#liveAx .ax{--ol:#a89c8b}
-@media(prefers-color-scheme:dark){.av{background:var(--raised);border-color:var(--line)}}
-.av svg{display:block;width:100%;height:100%;overflow:hidden}
 .col{flex:1;min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:4px}
 .who{margin-left:4px;font:400 12px/16px var(--mono);color:var(--mut)}
 .b{background:var(--surface);border:1px solid var(--line);border-radius:16px 16px 16px 4px;padding:12px 16px;max-width:min(520px,86%);box-shadow:var(--sh-1)}
@@ -162,20 +159,15 @@ button:active{transform:scale(.98)}
 #pick:hover,#pick[aria-expanded=true]{background:var(--raised);color:var(--ink)}
 #pick svg{width:20px;height:20px;fill:currentColor}
 
-/* ---------- The buddy: the axolotl peeks over the photo bar once the big one at the top is out of sight ---------- */
-#buddy{position:absolute;left:16px;bottom:calc(100% - 30px);z-index:-1;width:116px;pointer-events:none}
-#buddyAx{transform:translateY(80%);opacity:0;visibility:hidden;transition:transform .45s cubic-bezier(.5,0,.75,0),opacity .2s .25s,visibility 0s .45s}
-#buddy.on #buddyAx{transform:none;opacity:1;visibility:visible;pointer-events:auto;cursor:pointer;transition:transform .6s cubic-bezier(.3,1.45,.5,1),opacity .15s,visibility 0s}
-#buddyAx svg{display:block;width:100%;height:auto;-webkit-tap-highlight-color:transparent}
-#buddySay{position:absolute;left:calc(100% - 8px);bottom:62px;margin:0;padding:6px 12px;width:max-content;max-width:min(260px,62vw);border:1px solid var(--line-2);border-radius:14px 14px 14px 4px;background:var(--surface);box-shadow:var(--sh-1);font-size:14px;line-height:20px;font-weight:500;color:var(--ink);
- opacity:0;transform:translateY(6px) scale(.85);transform-origin:0 100%;transition:opacity .2s,transform .35s cubic-bezier(.3,1.5,.5,1);pointer-events:none}
-#buddySay.on{opacity:1;transform:none}
-#buddySay.dot::before{content:"";display:inline-block;width:10px;height:10px;margin-right:8px;border-radius:3px;background:var(--c);box-shadow:inset 0 0 0 1px rgb(127 127 127/.45);vertical-align:-1px}
+/* ---------- The buddy: one axolotl at a time. While the big one at the top is there, the answers have no picture; after that the moving
+   3D axolotl is the picture of the newest answer, and older answers keep only the empty space, so the bubbles stay in line ---------- */
+.av{position:relative;flex:none;width:64px;height:60px}
+#hero:not([hidden])~.m .av{display:none}
+.av>.buddy{position:absolute;left:50%;bottom:-4px;width:88px;height:auto;margin-left:-44px;overflow:visible;cursor:pointer;-webkit-tap-highlight-color:transparent}
 #axfx{position:fixed;inset:0;z-index:40;overflow:hidden;pointer-events:none}
 #axfx i{position:absolute;border-radius:3px;box-shadow:inset 0 0 0 1px rgb(127 127 127/.35);will-change:transform,opacity}
 .ax .ax-rig{transform-origin:200px 292px}.ax .ax-rigsh{transform-origin:200px 304px}.ax .ax-gs{transform-origin:0 0}
 #heroAx svg{cursor:pointer;-webkit-tap-highlight-color:transparent}
-.m.old .av .ax *{animation-play-state:paused!important}
 
 /* ---------- Menu ---------- */
 #menu{position:absolute;right:0;bottom:calc(100% + 8px);min-width:240px;overflow-y:auto;overscroll-behavior:contain;background:var(--surface);border:1px solid var(--line-2);border-radius:12px;padding:4px;box-shadow:var(--sh-2);transform-origin:bottom right;
@@ -253,7 +245,7 @@ dialog[open]::backdrop{background:rgb(22 21 19/.5)}
  #hero p{grid-column:1/-1;font-size:16px;line-height:24px}
  .chips{grid-column:1/-1;margin-top:8px;gap:2px 16px}
  .right{gap:8px}.pill{max-width:44vw;font-size:12px}.inst span{display:none}.inst{width:36px;padding:0;justify-content:center}
- #buddy{left:8px;width:76px;bottom:calc(100% - 20px)}#buddySay{bottom:40px;font-size:13px}
+ .av{width:52px;height:50px}.av>.buddy{width:68px;margin-left:-36px}
  .m{gap:8px}.b{max-width:90%}.gr{grid-template-columns:84px 1fr 40px}.gr.fx{grid-template-columns:76px 1fr 40px 36px;gap:8px}
 }
 @media(max-width:399px){#liveBtn span{display:none}#liveBtn{width:44px;padding:0}}
@@ -333,7 +325,6 @@ dialog[open]::backdrop{background:rgb(22 21 19/.5)}
  <ul class="chips"><li data-i18n="chip1">Finds several items</li><li data-i18n="chip2">Draws a box around each</li><li data-i18n="chip3">Shows how sure it is</li></ul></div></section></main>
 <div class="dock">
  <div id="drop">
-  <div id="buddy" aria-hidden="true"><div id="buddyAx"></div><p id="buddySay"></p></div>
   <nav id="menu" aria-label="Menu"><button type="button" data-a="live" id="liveMenu"><b>Trashy Live</b><small data-i18n="dLive">Point the camera, I say what I see</small></button><button type="button" data-a="how" data-i18n="mHow">How it works</button><button type="button" data-a="clear" data-i18n="mClear">Clear chat</button><button type="button" data-a="export" id="fixMenu" hidden></button><button type="button" data-a="install" id="instMenu" data-i18n="mInstall" hidden>Install on your phone</button><div id="detMenu" role="group" aria-labelledby="detL"><p id="detL" data-i18n="mModel">Model</p><trashy-model-slider id="detSlider" min="0" max="2" step="1" value="0" unit="" label="Model" names="Kage 1|Hikari 1|Caracas 2"></trashy-model-slider><div class="scale" aria-hidden="true"><span data-i18n="sLow">Low</span><span data-i18n="sMid">Middle</span><span data-i18n="sHigh">High</span></div><small id="detNote"></small></div></nav>
   <div class="bar"><button type="button" class="act main" id="cam"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8.5A2.5 2.5 0 0 1 6.5 6h1.7l1.3-2h5l1.3 2h1.7A2.5 2.5 0 0 1 20 8.5v8a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 4 16.5z"/><circle cx="12" cy="12.3" r="3.4"/></svg><span data-i18n="take">Take photo</span></button><button type="button" class="act" id="liveBtn" aria-label="Trashy Live" title="Trashy Live"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V6.5A2.5 2.5 0 0 1 6.5 4H9M15 4h2.5A2.5 2.5 0 0 1 20 6.5V9M20 15v2.5a2.5 2.5 0 0 1-2.5 2.5H15M9 20H6.5A2.5 2.5 0 0 1 4 17.5V15"/><circle cx="12" cy="12" r="3.2"/></svg><span>Live</span></button><button type="button" class="act main" id="gal" aria-label="Choose photo" data-i18n-aria="choose"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="3"/><circle cx="9" cy="10" r="1.8"/><path d="M20.5 15.5l-4.5-4.5-8.5 8.5"/></svg><span data-i18n="choose">Choose photo</span></button><span class="or" data-i18n="dropHint">or drop or paste a picture here</span><button id="pick" type="button" aria-label="More" data-i18n-aria="more" aria-haspopup="true" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5.5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="18.5" cy="12" r="1.6"/></svg></button></div>
   <input id="files" type="file" accept="image/*" multiple hidden>
@@ -567,7 +558,7 @@ const store=(()=>{
 /* ---------- App state ---------- */
 const S={
  lang:'en',status:['','loading'],
- ax:null,heroSvg:null,hero:null,buddy:null,                   /* axolotl template for the chat, the big one in the hero, and the rigs that move the hero and the buddy on the photo bar */
+ ax:null,heroSvg:null,hero:null,buddy:null,                   /* axolotl template for the chat, the big one in the hero, and the rigs that move the hero and the buddy in the chat */
  classic:{ready:null,ok:false,model:null,net:null,pca:null,scale:25}, /* backup method: MobileNet + stored examples */
  det:{cur:null,id:'t01',turn:0,run:null,ready:null},           /* detector: the loaded model, the chosen one, the latest switch */
  live:{on:false,opening:false,run:0,stream:null,prev:null,text:'',n:0,ms:0,lock:null,full:false}, /* Trashy Live: camera, loop and what the bubble says */
@@ -595,7 +586,7 @@ en:{title:'Trashy: Trash sorting AI',lang:'Language',loading:'Loading…',
  sure:n=>`That’s ${n}.`,likely:n=>`Looks like ${n}.`,unsure:n=>`Hmm, maybe ${n}? I’m not sure.`,
  howSure:'How sure I am',howSureBox:'How sure I am about each box',
  found1:n=>`I found 1 item: ${n}.`,foundN:(k,s)=>`I found ${k} items: ${s}.`,count:(k,n)=>`${k} ${n}`,
- scanning:p=>`Scanning ${p}%`,fitting:'Fitting the boxes…',waiting:'Waiting for my turn…',looking:'Looking…',bNone:'Hmm, nothing here…',bErr:'Oops!',
+ scanning:p=>`Scanning ${p}%`,fitting:'Fitting the boxes…',waiting:'Waiting for my turn…',looking:'Looking…',
  noModel:'I can’t find my model file.',noNet:'My image engine didn’t load. Reload the page to try again.',
  noTrash:'I don’t see any trash I know in this picture.',badPic:'I couldn’t read that picture. Try another one.',
  fix:'Wrong? Fix it',fixQ:'What is it really?',fixNone:'Not trash',fixSaved:'Thanks. Your fix is saved on this device only.',fixAll:'Thanks. I took the boxes away.',mExport:n=>`Save my fixes as a file (${n})`,
@@ -628,7 +619,7 @@ de:{title:'Trashy: KI zum Mülltrennen',lang:'Sprache',loading:'Wird geladen…'
  sure:n=>`Das ist ${n}.`,likely:n=>`Sieht aus wie ${n}.`,unsure:n=>`Hmm, vielleicht ${n}? Ich bin mir nicht sicher.`,
  howSure:'Wie sicher ich bin',howSureBox:'Wie sicher ich mir bei jedem Rahmen bin',
  found1:n=>`Ich habe 1 Gegenstand gefunden: ${n}.`,foundN:(k,s)=>`Ich habe ${k} Gegenstände gefunden: ${s}.`,count:(k,n)=>`${k}× ${n}`,
- scanning:p=>`Suche… ${p}%`,fitting:'Rahmen werden angepasst…',waiting:'Gleich bin ich dran…',looking:'Ich schaue…',bNone:'Hm, nichts gefunden…',bErr:'Hoppla!',
+ scanning:p=>`Suche… ${p}%`,fitting:'Rahmen werden angepasst…',waiting:'Gleich bin ich dran…',looking:'Ich schaue…',
  noModel:'Ich finde meine Modelldatei nicht.',noNet:'Meine Bilderkennung wurde nicht geladen. Lade die Seite neu und versuch es nochmal.',
  noTrash:'Auf diesem Bild sehe ich keinen Müll, den ich kenne.',badPic:'Ich konnte dieses Bild nicht lesen. Probier ein anderes.',
  fix:'Falsch? Korrigieren',fixQ:'Was ist es wirklich?',fixNone:'Kein Müll',fixSaved:'Danke. Deine Korrektur ist nur auf diesem Gerät gespeichert.',fixAll:'Danke. Ich habe die Rahmen entfernt.',mExport:n=>`Meine Korrekturen als Datei speichern (${n})`,
@@ -661,7 +652,7 @@ ru:{title:'Trashy: ИИ для сортировки мусора',lang:'Язык
  sure:n=>`Это ${n}.`,likely:n=>`Похоже, это ${n}.`,unsure:n=>`Хм, может быть, ${n}? Я не уверен.`,
  howSure:'Насколько я уверен',howSureBox:'Насколько я уверен в каждой рамке',
  found1:n=>`Нашёл 1 предмет: ${n}.`,foundN:(k,s)=>`Нашёл предметов: ${k}. ${s}.`,count:(k,n)=>`${n} ×${k}`,
- scanning:p=>`Сканирую… ${p}%`,fitting:'Подгоняю рамки…',waiting:'Жду своей очереди…',looking:'Смотрю…',bNone:'Хм, ничего нет…',bErr:'Ой!',
+ scanning:p=>`Сканирую… ${p}%`,fitting:'Подгоняю рамки…',waiting:'Жду своей очереди…',looking:'Смотрю…',
  noModel:'Не могу найти файл модели.',noNet:'Распознавание изображений не загрузилось. Перезагрузите страницу и попробуйте снова.',
  noTrash:'Не вижу на этом фото знакомого мне мусора.',badPic:'Не получилось открыть это фото. Попробуйте другое.',
  fix:'Неверно? Исправить',fixQ:'Что это на самом деле?',fixNone:'Не мусор',fixSaved:'Спасибо. Исправление сохранено только на этом устройстве.',fixAll:'Спасибо. Я убрал рамки.',mExport:n=>`Сохранить мои исправления в файл (${n})`,
@@ -732,8 +723,7 @@ async function loadAxolotl(){
  S.ax=el;
  const big=()=>{const v=uniq(el.cloneNode(true));v.setAttribute('viewBox','0 30 400 340');v.setAttribute('preserveAspectRatio','xMidYMid meet');return v};
  const hero=big();$('heroAx').append(hero);S.heroSvg=hero;S.hero=new Rig(hero);
- const bud=big();bud.setAttribute('viewBox','40 60 320 300');$('buddyAx').append(bud);S.buddy=new Rig(bud,true);
- watchHero();
+ const bud=big();bud.setAttribute('viewBox','40 60 320 250');bud.classList.add('buddy');S.buddy=new Rig(bud);
 }
 /* every copy of the axolotl needs its own ids, or hiding one copy breaks the others */
 let uid=0;
@@ -752,14 +742,16 @@ function uniq(svg){
  }
  return svg;
 }
-/* the chat avatars: only the newest one moves, the older ones hold still (cheaper on slow phones) */
+/* the axolotl moves to this answer */
+function seat(row){const B=S.buddy,av=row.querySelector('.av');if(B&&av&&B.v.parentNode!==av){av.append(B.v);B.kick()}}
+/* the face for an answer: shown for a moment, unless the axolotl sits elsewhere or is busy reacting */
 function mood(row,m){
- const v=row.querySelector('.av svg');if(!v)return;MOODS.forEach(x=>v.classList.remove('s-'+x));v.classList.add('s-'+m);
- document.querySelectorAll('.m.ai:not(.old)').forEach(r=>{if(r!==row&&r.compareDocumentPosition(row)&Node.DOCUMENT_POSITION_FOLLOWING)r.classList.add('old')});
+ const B=S.buddy;if(!B||B.hold||!row.contains(B.v))return;
+ B.clear();B.mood(m);if(m!=='loading'&&m!=='idle')B.hop(1,.6);if(m!=='loading')B.after(2200,()=>B.rest());
 }
 
 /* ---------- The axolotl's body: a rig of springs ----------
-   Each big axolotl (the one in the hero, which moves into Trashy Live, and the buddy on the photo bar) gets a Rig.
+   Each big axolotl (the one in the hero, which moves into Trashy Live, and the buddy, the profile picture of the newest answer) gets a Rig.
    - Look: the head is treated as a ball. Each part on its front (eyes, mouth, cheeks, freckles) gets the spot it lands on and how it is
      squeezed there, as a 2D matrix, for every face (idle, joy, wow, loading…). Three springs chase the look direction: eyes (fast), head
      (slower), gills (slowest, chasing the head), so the eyes dart first, the head follows and the gills trail behind.
@@ -773,8 +765,8 @@ const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const clamp=(n,a,b)=>Math.max(a,Math.min(b,n)),rnd=(a,b)=>a+Math.random()*(b-a);
 const RIGS=[];
 class Rig{
- constructor(svg,buddy=false){
-  this.v=svg;this.buddy=buddy;RIGS.push(this);
+ constructor(svg){
+  this.v=svg;RIGS.push(this);
   const all=q=>[...svg.querySelectorAll(q)],wrap=(el,c)=>{const g=document.createElementNS(SVGNS,'g');g.setAttribute('class',c);el.before(g);g.append(el);return g};
   /* the other faces turn with the head too: their eyes and mouth get the same classes as the idle face's */
   svg.querySelectorAll('.ly:not(.l-idle)').forEach(ly=>{
@@ -793,7 +785,7 @@ class Rig{
   svg.addEventListener('pointerdown',()=>this.boop());
   this.kick();
  }
- shown(){return this.v.isConnected&&this.v.getClientRects().length>0&&!(this.buddy&&!$('buddy').classList.contains('on'))}
+ shown(){return this.v.isConnected&&this.v.getClientRects().length>0}
  kick(){if(!this.raf&&!calm){this.t=performance.now()-16.7;this.raf=requestAnimationFrame(t=>this.step(t))}}
  step(now){
   this.raf=0;if(!this.v.isConnected||!this.v.getClientRects().length)return;
@@ -876,10 +868,9 @@ class Rig{
   this.mood('love');clearTimeout(this.boopT);this.boopT=setTimeout(()=>{if(this.m==='love')this.mood(was==='love'?'idle':was)},1500);
  }
 }
-/* the reactions, for every axolotl at once; the buddy also says a word in its bubble */
+/* the reactions, for every axolotl at once */
 function react(kind,arg){
  if(!S.hero)return;
- const B=S.buddy;
  for(const r of RIGS){
   switch(kind){
    case 'load':r.clear();r.hold=true;r.mood('loading');r.pose2(-4,-6);r.lookAtEl($('status'));break;
@@ -890,16 +881,16 @@ function react(kind,arg){
    case 'found':{
     r.clear();r.hold=true;r.mood('joy');r.pose2(0,0);r.look(0,-.2);
     const bins=arg.length?arg:[{c:'var(--accent)'}];
-    bins.forEach((b,i)=>r.after(i*720,()=>{r.hop(1,1);r.after(180,()=>sparks(r,b.c));if(r===B)bubble(b.t,b.c)}));
+    bins.forEach((b,i)=>r.after(i*720,()=>{r.hop(1,1);r.after(180,()=>sparks(r,b.c))}));
     r.after(bins.length*720+900,()=>{r.rest();r.idle=Date.now()+1500});
     break;}
-   case 'none':r.clear();r.hold=true;r.mood('wow');r.pose2(-11,-16);r.look(-.2,.85);if(r===B)bubble(tr('bNone'));r.after(2800,()=>r.rest());break;
-   case 'error':r.clear();r.hold=true;r.mood('wow');r.shake(9);r.pose2(6,-20);r.look(0,.6);if(r===B)bubble(tr('bErr'));r.after(2600,()=>r.rest());break;
+   case 'none':r.clear();r.hold=true;r.mood('wow');r.pose2(-11,-16);r.look(-.2,.85);r.after(2800,()=>r.rest());break;
+   case 'error':r.clear();r.hold=true;r.mood('wow');r.shake(9);r.pose2(6,-20);r.look(0,.6);r.after(2600,()=>r.rest());break;
    case 'rest':r.rest();break;
   }
  }
 }
-function react1(r,kind,el){if(kind==='think'){r.clear();r.hold=true;r.mood('idle');r.pose2(9,-6);r.scan(el);if(r===S.buddy)bubble(tr('looking'))}}
+function react1(r,kind,el){if(kind==='think'){r.clear();r.hold=true;r.mood('idle');r.pose2(9,-6);r.scan(el);}}
 /* little squares in the bin's colour fly off his head, like the colour marks next to the bins in the answer */
 function sparks(r,c){
  if(calm||!r.shown())return;
@@ -911,19 +902,6 @@ function sparks(r,c){
    {transform:`translate(calc(-50% + ${Math.cos(a)*d*1.15}px),calc(-50% + ${Math.sin(a)*d+26}px)) scale(.6) rotate(${rnd(-300,300)}deg)`,opacity:0}],
    {duration:rnd(700,950),easing:'cubic-bezier(.2,.7,.3,1)'}).onfinish=()=>e.remove();
  }
-}
-/* the buddy's speech bubble: one short line, gone after a moment */
-function bubble(text,c){
- const e=$('buddySay');if(!text){e.classList.remove('on');return}
- e.style.setProperty('--c',c||'transparent');e.classList.toggle('dot',!!c);e.textContent=text;
- e.classList.remove('on');void e.offsetWidth;e.classList.add('on');
- clearTimeout(bubble.t);bubble.t=setTimeout(()=>e.classList.remove('on'),2400);
-}
-/* the buddy sits on the photo bar whenever the big axolotl at the top is out of sight (scrolled away or hidden by the chat) */
-function watchHero(){
- const set=on=>$('buddy').classList.toggle('on',on&&!S.live.on);
- if('IntersectionObserver' in window)new IntersectionObserver(es=>{S.heroSeen=es[0].isIntersecting;set(!S.heroSeen)},{threshold:.25}).observe($('heroAx'));
- else set(true);
 }
 /* the eyes follow the mouse; a tap gets a glance; on phones tilting the phone moves the head */
 addEventListener('pointermove',e=>{
@@ -959,9 +937,9 @@ const body=row=>row.querySelector('.b');
 function msg(who){
  const b=h('div',{class:'b'});
  const row=who==='ai'
-  ?h('div',{class:'m ai'},h('div',{class:'av'},S.ax&&uniq(S.ax.cloneNode(true))),h('div',{class:'col'},h('div',{class:'who',text:botName()}),b))
+  ?h('div',{class:'m ai'},h('div',{class:'av','aria-hidden':'true'}),h('div',{class:'col'},h('div',{class:'who',text:botName()}),b))
   :h('div',{class:'m user'},b);
- $('thread').append(row);scrollDown();return row;
+ $('thread').append(row);if(who==='ai')seat(row);scrollDown();return row;
 }
 /* replaces a message's content with one sentence; big for short headlines */
 function say(row,text,m='idle',big=false){mood(row,m);body(row).replaceChildren(h('p',{class:big?'say big':'say',text}));return row}
@@ -1000,12 +978,12 @@ function answer(row,{line,m,pic,cap,items}){
 function showResult(row,r){
  r=r.slice(0,5).map(x=>({...x,n:cat(x.n)}));
  const t=r[0];
- react('found',[{c:t.c||colorOf(r[0].n),t:t.n}]);
+ react('found',[{c:t.c||colorOf(r[0].n)}]);
  answer(row,{line:fmt(t.p>=.8?'sure':t.p>=.5?'likely':'unsure',t.n),m:t.p>=.5?'joy':'wow',cap:tr('howSure'),items:r});
 }
 function showDetections(row,img,raw,note){
  const ds=raw.map(d=>({...d,n:cat(d.n)}));
- if(!note){const bins=S.det.cur?.cfg.bins;react('found',[...new Set(raw.map(d=>d.n))].map(n=>({c:colorOf(n),t:bins&&bins[n]?(T[S.lang].bins||{})[n]||bins[n]:cat(n)})))} /* a fix redraws the answer: no new cheer then */
+ if(!note){react('found',[...new Set(raw.map(d=>d.n))].map(n=>({c:colorOf(n)})))} /* a fix redraws the answer: no new cheer then */
  const counts={};raw.forEach(d=>{const n=cat(d.n);counts[n]=(counts[n]||0)+1});
  const sum=Object.entries(counts).map(([n,k])=>fmt('count',k,n)).join(', ');
  const avg=ds.reduce((s,d)=>s+d.p,0)/ds.length;
@@ -1435,7 +1413,7 @@ async function openLive(){
   return ai(tr(n==='NotAllowedError'||n==='SecurityError'?'liveDenied':n==='NotFoundError'||n==='OverconstrainedError'?'liveNoCam':'liveBusy'),'wow');
  }
  finally{L.opening=false}
- Object.assign(L,{on:true,stream,prev:null,n:0,full:false,cheered:null});react('rest');$('buddy').classList.remove('on');
+ Object.assign(L,{on:true,stream,prev:null,n:0,full:false,cheered:null});react('rest');
  stream.getVideoTracks().forEach(t=>t.addEventListener('ended',()=>{if(L.stream===stream){closeLive();ai(tr('liveLost'),'wow')}})); /* the camera was taken away */
  liveV.srcObject=stream;liveV.play().catch(()=>{});
  if(S.heroSvg)$('liveAx').append(S.heroSvg); /* the big axolotl moves over, with its look-around */
@@ -1452,7 +1430,6 @@ function closeLive(){
  L.stream.getTracks().forEach(t=>t.stop());L.stream=null;liveV.srcObject=null;
  liveEl.hidden=true;document.documentElement.classList.remove('live-on');
  if(S.heroSvg){$('heroAx').append(S.heroSvg);S.hero.rest();lookTo(0,0);S.hero.kick()}
- $('buddy').classList.toggle('on',!S.heroSeen);
  if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});
  if(L.lock){L.lock.release().catch(()=>{});L.lock=null}
  if(history.state&&history.state.live)history.back();
@@ -1493,10 +1470,10 @@ function add(files){
  if(S.live.on)return;
  for(const f of [...files].filter(f=>f.type.startsWith('image/'))){
   const url=URL.createObjectURL(f);
-  const pic=h('img',{src:url,alt:f.name});body(msg('user')).append(pic);syncHero();react('photo',pic);
+  const pic=h('img',{src:url,alt:f.name});body(msg('user')).append(pic);syncHero();
   const row=msg('ai');mood(row,'loading');
   body(row).replaceChildren(h('span',{class:'typing'},h('i'),h('i'),h('i')),h('span',{class:'prog',text:tr('waiting')}));
-  S.queue.push({url,row,pic});
+  react('photo',pic);S.queue.push({url,row,pic});
  }
  run();
 }
@@ -1507,7 +1484,7 @@ async function run(){
 }
 async function handle({url,row,pic}){
  const progress=t=>{const e=row.querySelector('.prog');if(e)e.textContent=t};
- progress(tr('looking'));react('think',pic);
+ progress(tr('looking'));seat(row);react('think',pic);
  try{
   const img=await toImg(url);await nextFrame();
   await S.det.ready;
