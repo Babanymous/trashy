@@ -625,7 +625,7 @@ const S={
  ax:null,heroSvg:null,hero:null,buddy:null,                   /* axolotl template for the chat, the big one in the hero, and the rigs that move the hero and the buddy in the chat */
  classic:{ready:null,ok:false,model:null,net:null,pca:null,scale:25}, /* backup method: MobileNet + stored examples */
  det:{cur:null,id:'t01',turn:0,run:null,ready:null},           /* detector: the loaded model, the chosen one, the latest switch */
- live:{on:false,opening:false,run:0,stream:null,prev:null,text:'',n:0,ms:0,lock:null,full:false}, /* Trashy Live: camera, loop and what the bubble says */
+ live:{on:false,opening:false,run:0,stream:null,items:null,cls:null,text:'',n:0,ms:0,lock:null,full:false}, /* Trashy Live: camera, loop and what the bubble says */
  load:{msg:null,bar:null,pc:null},                              /* the "Loading model" chat message */
  queue:[],busy:false,                                           /* photos waiting to be looked at */
  install:null                                                   /* Android's install prompt */
@@ -654,7 +654,7 @@ en:{title:'Trashy: Trash sorting AI',lang:'Language',loading:'Loading…',
  noModel:'I can’t find my model file.',noNet:'My image engine didn’t load. Reload the page to try again.',
  noTrash:'I don’t see any trash I know in this picture.',badPic:'I couldn’t read that picture. Try another one.',
  fix:'Wrong? Fix it',fixQ:'What is it really?',fixNone:'Not trash',fixSaved:'Thanks. Your fix is saved on this device only.',fixAll:'Thanks. I took the boxes away.',mExport:n=>`Save my fixes as a file (${n})`,
- dLive:'Point the camera, I say what I see',liveHint:'Tap anywhere to leave',liveSee:s=>`I see ${s}.`,liveNone:'I don’t see any trash right now.',
+ dLive:'Point the camera, I say what I see',liveHint:'Tap anywhere to leave',liveSee:s=>`I see ${s}.`,liveNone:'I don’t see any trash right now.',liveOr:(a,b)=>`${a} or ${b}`,liveMaybe:s=>`maybe ${s}`,
  liveFile:'Trashy Live needs the camera. Browsers only allow that on the website, not on a page opened as a file.',liveDenied:'I’m not allowed to use the camera. Allow the camera for this page in your browser settings and try again.',
  liveNoCam:'I can’t find a camera on this device.',liveBusy:'I couldn’t start the camera. Close other apps that use it and try again.',
  liveNoModel:'My model isn’t loaded yet. Try Trashy Live again in a moment.',liveLost:'The camera stopped, so I closed Trashy Live.',
@@ -687,7 +687,7 @@ de:{title:'Trashy: KI zum Mülltrennen',lang:'Sprache',loading:'Wird geladen…'
  noModel:'Ich finde meine Modelldatei nicht.',noNet:'Meine Bilderkennung wurde nicht geladen. Lade die Seite neu und versuch es nochmal.',
  noTrash:'Auf diesem Bild sehe ich keinen Müll, den ich kenne.',badPic:'Ich konnte dieses Bild nicht lesen. Probier ein anderes.',
  fix:'Falsch? Korrigieren',fixQ:'Was ist es wirklich?',fixNone:'Kein Müll',fixSaved:'Danke. Deine Korrektur ist nur auf diesem Gerät gespeichert.',fixAll:'Danke. Ich habe die Rahmen entfernt.',mExport:n=>`Meine Korrekturen als Datei speichern (${n})`,
- dLive:'Kamera draufhalten, ich sage, was ich sehe',liveHint:'Tippe irgendwohin, um zu schließen',liveSee:s=>`Ich sehe ${s}.`,liveNone:'Gerade sehe ich keinen Müll.',
+ dLive:'Kamera draufhalten, ich sage, was ich sehe',liveHint:'Tippe irgendwohin, um zu schließen',liveSee:s=>`Ich sehe ${s}.`,liveNone:'Gerade sehe ich keinen Müll.',liveOr:(a,b)=>`${a} oder ${b}`,liveMaybe:s=>`vielleicht ${s}`,
  liveFile:'Trashy Live braucht die Kamera. Browser erlauben das nur auf der Website, nicht bei einer als Datei geöffneten Seite.',liveDenied:'Ich darf die Kamera nicht benutzen. Erlaube die Kamera für diese Seite in den Browser-Einstellungen und versuch es nochmal.',
  liveNoCam:'Ich finde auf diesem Gerät keine Kamera.',liveBusy:'Ich konnte die Kamera nicht starten. Schließe andere Apps, die sie benutzen, und versuch es nochmal.',
  liveNoModel:'Mein Modell ist noch nicht geladen. Probier Trashy Live gleich nochmal.',liveLost:'Die Kamera wurde beendet, deshalb habe ich Trashy Live geschlossen.',
@@ -720,7 +720,7 @@ ru:{title:'Trashy: ИИ для сортировки мусора',lang:'Язык
  noModel:'Не могу найти файл модели.',noNet:'Распознавание изображений не загрузилось. Перезагрузите страницу и попробуйте снова.',
  noTrash:'Не вижу на этом фото знакомого мне мусора.',badPic:'Не получилось открыть это фото. Попробуйте другое.',
  fix:'Неверно? Исправить',fixQ:'Что это на самом деле?',fixNone:'Не мусор',fixSaved:'Спасибо. Исправление сохранено только на этом устройстве.',fixAll:'Спасибо. Я убрал рамки.',mExport:n=>`Сохранить мои исправления в файл (${n})`,
- dLive:'Наведите камеру, и я скажу, что вижу',liveHint:'Коснитесь экрана, чтобы выйти',liveSee:s=>`Вижу: ${s}.`,liveNone:'Сейчас я не вижу мусора.',
+ dLive:'Наведите камеру, и я скажу, что вижу',liveHint:'Коснитесь экрана, чтобы выйти',liveSee:s=>`Вижу: ${s}.`,liveNone:'Сейчас я не вижу мусора.',liveOr:(a,b)=>`${a} или ${b}`,liveMaybe:s=>`может быть, ${s}`,
  liveFile:'Для Trashy Live нужна камера. Браузеры разрешают её только на сайте, а не на странице, открытой как файл.',liveDenied:'Мне не разрешено использовать камеру. Разрешите камеру для этой страницы в настройках браузера и попробуйте снова.',
  liveNoCam:'Не могу найти камеру на этом устройстве.',liveBusy:'Не удалось запустить камеру. Закройте другие приложения, которые её используют, и попробуйте снова.',
  liveNoModel:'Моя модель ещё не загрузилась. Попробуйте Trashy Live чуть позже.',liveLost:'Камера отключилась, поэтому я закрыл Trashy Live.',
@@ -1424,7 +1424,8 @@ async function detectDF(src,W=src.naturalWidth,H=src.naturalHeight){
   const p=1/(1+Math.exp(-L.data[q*K+k]));if(p<th[k])continue;
   const cxn=B.data[q*4],cyn=B.data[q*4+1],wn=B.data[q*4+2],hn=B.data[q*4+3],n=d.cfg.classes[k];
   const x=Math.max(0,(cxn-wn/2)*W),y=Math.max(0,(cyn-hn/2)*H);
-  out.push({x,y,w:Math.min(W-x,wn*W),h:Math.min(H-y,hn*H),n,c:colorOf(n),p});
+  const all=[];for(let j=0;j<K;j++)all.push(1/(1+Math.exp(-L.data[q*K+j]))); /* every bin's score for this box: Trashy Live adds them up */
+  out.push({x,y,w:Math.min(W-x,wn*W),h:Math.min(H-y,hn*H),n,c:colorOf(n),p,s:all});
  }
  out.sort((a,b)=>b.p-a.p);const keep=[];
  for(const b of out)if(!keep.some(k=>iou(k,b)>.6))keep.push(b); /* one box per item */
@@ -1436,14 +1437,50 @@ async function detectDF(src,W=src.naturalWidth,H=src.naturalHeight){
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 const liveEl=$('live'),liveV=$('liveV');
 function liveSay(text){if(text!==S.live.text){S.live.text=text;$('liveText').textContent=text}}
-/* the sentence for one camera frame. A category that was there a moment ago and is missing once stays, so the bubble doesn't flicker */
-function liveLine(ds,order){
- const L=S.live,now={};ds.forEach(d=>now[d.n]=(now[d.n]||0)+1);
- const seen={...L.prev,...now};L.prev=now;
- const e=order.filter(n=>seen[n]).map(n=>[n,seen[n]]);
- if(!e.length)return tr('liveNone');
- if(e.length===1&&e[0][1]===1)return fmt('sure',cat(e[0][0]));
- return fmt('liveSee',e.map(([n,k])=>k>1?fmt('count',k,cat(n)):cat(n)).join(', '));
+/* Trashy Live adds up before it decides, like Triad Arithmetic (research page: tallies, settling, the Majority Theorem).
+   - Every item it follows has a tally: one total per bin. Each frame, a box that overlaps an item's last box adds the
+     model's scores for all bins to that item's tally. Older frames fade: their weight halves every LIVE_HALF ms, so a fast
+     phone (many frames a second) remembers about the last second. A slow phone sees a frame only every second or two,
+     so there the frame just before always still counts half.
+   - The tally settles only when the bubble is written: the bin with the biggest total wins.
+   - Trashy names that bin only when it has an absolute majority, more than all the other bins together: the one kind of
+     winner that no way of splitting the frames can overturn. And by the Majority Theorem, the worst split still leaves it
+     ahead by exactly its total minus all the others together; that worst-case lead must be at least LIVE_SURE (a quarter of one
+     confident box), so a near tie, or an item that flips between two bins, is not called. Otherwise Trashy says which two
+     bins it is torn between. Steady frames make the lead grow, so a clear item is named at once and a harder one soon after.
+   - An item missing from one frame stays, so the bubble doesn't flicker; missing from two frames in a row, it is gone. */
+const LIVE_HALF=500,LIVE_MATCH=.3,LIVE_SURE=.25;
+function liveTrack(ds,classes,now=performance.now()){
+ const L=S.live;if(L.cls!==classes){L.cls=classes;L.items=null} /* another model, other bins: start again */
+ const keep=L.items?Math.pow(.5,Math.min(1,(now-L.t)/LIVE_HALF)):0;L.t=now;
+ const old=L.items||[],used=new Set(),items=[];
+ for(const d of ds){ /* strongest boxes first, each to the free item it overlaps most */
+  let best=null,most=0;
+  for(const it of old)if(!used.has(it)){const v=iou(it.box,d);if(v>most){most=v;best=it}}
+  const t=classes.map((n,k)=>d.s?d.s[k]:n===d.n?d.p:0);
+  if(best&&most>=LIVE_MATCH){used.add(best);items.push({box:d,t:best.t.map((v,k)=>v*keep+t[k]),miss:0})}
+  else items.push({box:d,t,miss:0});
+ }
+ for(const it of old)if(!used.has(it)&&it.miss<1)items.push({box:it.box,t:it.t.map(v=>v*keep),miss:it.miss+1});
+ L.items=items;
+ return items.map(it=>settleTally(it.t,classes));
+}
+/* the winner and the runner-up of one tally; sure only with an absolute majority whose worst-case lead is at least LIVE_SURE */
+function settleTally(t,classes){
+ const o=t.map((v,k)=>[v,k]).sort((a,b)=>b[0]-a[0]),sum=t.reduce((a,b)=>a+b,0);
+ return {n:classes[o[0][1]],alt:o[1]&&o[1][0]>0?classes[o[1][1]]:null,sure:o[0][0]-(sum-o[0][0])>=LIVE_SURE};
+}
+/* the sentence for the items in view: sure ones by bin, the others as "maybe A or B" */
+function liveLine(rs,order){
+ if(!rs.length)return tr('liveNone');
+ const torn=r=>fmt('liveOr',cat(r.n),cat(r.alt)),isSure=r=>r.sure||!r.alt,pair=r=>[r.n,r.alt].sort().join('|');
+ if(rs.length===1&&isSure(rs[0]))return fmt('sure',cat(rs[0].n));
+ const k={};rs.filter(isSure).forEach(r=>k[r.n]=(k[r.n]||0)+1);
+ const e=order.filter(n=>k[n]).map(n=>k[n]>1?fmt('count',k[n],cat(n)):cat(n));
+ const u=[],pairs=new Set(); /* one "maybe A or B" per pair of bins */
+ for(const r of rs)if(!isSure(r)&&!pairs.has(pair(r))){pairs.add(pair(r));u.push(torn(r))}
+ if(!e.length&&u.length===1)return fmt('unsure',u[0]);
+ return fmt('liveSee',[...e,...u.map(x=>fmt('liveMaybe',x))].join(', '));
 }
 /* one frame at a time: the next one starts when the last is done, and nothing runs while the page is hidden */
 /* the axolotl cheers when something new comes into view, and calms down when the picture is empty */
@@ -1460,7 +1497,7 @@ async function liveLoop(run){
   let ds=null;const t0=performance.now();
   try{ds=await detectDF(liveV,liveV.videoWidth,liveV.videoHeight)}catch(_){}
   if(L.run!==run)return;
-  if(ds){L.n++;L.ms=Math.round(performance.now()-t0);$('liveWho').textContent=d.m.name;liveSay(liveLine(ds,d.cfg.classes));liveCheer(ds)}
+  if(ds){L.n++;L.ms=Math.round(performance.now()-t0);$('liveWho').textContent=d.m.name;const rs=liveTrack(ds,d.cfg.classes);liveSay(liveLine(rs,d.cfg.classes));liveCheer(rs.filter(r=>r.sure))}
   await sleep(ds?60:1000);
  }
 }
@@ -1477,7 +1514,7 @@ async function openLive(){
   return ai(tr(n==='NotAllowedError'||n==='SecurityError'?'liveDenied':n==='NotFoundError'||n==='OverconstrainedError'?'liveNoCam':'liveBusy'),'wow');
  }
  finally{L.opening=false}
- Object.assign(L,{on:true,stream,prev:null,n:0,full:false,cheered:null});react('rest');
+ Object.assign(L,{on:true,stream,items:null,n:0,full:false,cheered:null});react('rest');
  stream.getVideoTracks().forEach(t=>t.addEventListener('ended',()=>{if(L.stream===stream){closeLive();ai(tr('liveLost'),'wow')}})); /* the camera was taken away */
  liveV.srcObject=stream;liveV.play().catch(()=>{});
  if(S.heroSvg)$('liveAx').append(S.heroSvg); /* the big axolotl moves over, with its look-around */
