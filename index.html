@@ -131,6 +131,7 @@ button:active{transform:scale(.98)}
 .fixp button:hover{background:var(--raised)}
 .fixp button::before{content:"";flex:none;width:8px;height:8px;border-radius:2px;background:var(--c,var(--mut))}
 .note{margin:12px 0 0;font-size:13px;line-height:20px;color:var(--mut)}
+.note a{color:var(--ink);text-underline-offset:3px;white-space:nowrap}
 .bins{display:flex;flex-wrap:wrap;gap:6px 16px;margin:8px 0 0;font-size:14px;line-height:20px;color:var(--ink-2)}
 .bins span::before{content:'';display:inline-block;width:10px;height:10px;margin-right:7px;border-radius:3px;background:var(--c);box-shadow:inset 0 0 0 1px rgb(127 127 127/.45);vertical-align:-1px}
 .steps2{margin:8px 0 0;padding-left:20px;color:var(--ink-2);font-size:15px}
@@ -653,7 +654,7 @@ en:{title:'Trashy: Trash sorting AI',lang:'Language',loading:'Loading…',
  scanning:p=>`Scanning ${p}%`,fitting:'Fitting the boxes…',waiting:'Waiting for my turn…',looking:'Looking…',
  noModel:'I can’t find my model file.',noNet:'My image engine didn’t load. Reload the page to try again.',
  noTrash:'I don’t see any trash I know in this picture.',badPic:'I couldn’t read that picture. Try another one.',
- fix:'Wrong? Fix it',fixQ:'What is it really?',fixNone:'Not trash',fixSaved:'Thanks. Your fix is saved on this device only.',fixAll:'Thanks. I took the boxes away.',mExport:n=>`Save my fixes as a file (${n})`,
+ fix:'Wrong? Fix it',fixQ:'What is it really?',fixNone:'Not trash',fixSaved:'Thanks. Your fix is saved on this device only.',fixAll:'Thanks. I took the boxes away.',mExport:n=>`Save my fixes as a file (${n})`,fixFile:'Done: your fixes are in your downloads as a file.',fixSend:'Want to help Trashy learn? Send me the file, and I’ll use your fixes to train the next model. It holds small cut-outs of the items you fixed, so only send it if they show nothing private.',fixHow:'How to send it',
  dLive:'Point the camera, I say what I see',liveHint:'Tap anywhere to leave',liveSee:s=>`I see ${s}.`,liveNone:'I don’t see any trash right now.',liveOr:(a,b)=>`${a} or ${b}`,liveMaybe:s=>`maybe ${s}`,
  liveFile:'Trashy Live needs the camera. Browsers only allow that on the website, not on a page opened as a file.',liveDenied:'I’m not allowed to use the camera. Allow the camera for this page in your browser settings and try again.',
  liveNoCam:'I can’t find a camera on this device.',liveBusy:'I couldn’t start the camera. Close other apps that use it and try again.',
@@ -686,7 +687,7 @@ de:{title:'Trashy: KI zum Mülltrennen',lang:'Sprache',loading:'Wird geladen…'
  scanning:p=>`Suche… ${p}%`,fitting:'Rahmen werden angepasst…',waiting:'Gleich bin ich dran…',looking:'Ich schaue…',
  noModel:'Ich finde meine Modelldatei nicht.',noNet:'Meine Bilderkennung wurde nicht geladen. Lade die Seite neu und versuch es nochmal.',
  noTrash:'Auf diesem Bild sehe ich keinen Müll, den ich kenne.',badPic:'Ich konnte dieses Bild nicht lesen. Probier ein anderes.',
- fix:'Falsch? Korrigieren',fixQ:'Was ist es wirklich?',fixNone:'Kein Müll',fixSaved:'Danke. Deine Korrektur ist nur auf diesem Gerät gespeichert.',fixAll:'Danke. Ich habe die Rahmen entfernt.',mExport:n=>`Meine Korrekturen als Datei speichern (${n})`,
+ fix:'Falsch? Korrigieren',fixQ:'Was ist es wirklich?',fixNone:'Kein Müll',fixSaved:'Danke. Deine Korrektur ist nur auf diesem Gerät gespeichert.',fixAll:'Danke. Ich habe die Rahmen entfernt.',mExport:n=>`Meine Korrekturen als Datei speichern (${n})`,fixFile:'Fertig: Deine Korrekturen liegen als Datei in deinen Downloads.',fixSend:'Willst du Trashy beim Lernen helfen? Schick mir die Datei, dann trainiere ich das nächste Modell auch mit deinen Korrekturen. Sie enthält kleine Ausschnitte der korrigierten Gegenstände, schick sie also nur, wenn darauf nichts Privates zu sehen ist.',fixHow:'So schickst du sie',
  dLive:'Kamera draufhalten, ich sage, was ich sehe',liveHint:'Tippe irgendwohin, um zu schließen',liveSee:s=>`Ich sehe ${s}.`,liveNone:'Gerade sehe ich keinen Müll.',liveOr:(a,b)=>`${a} oder ${b}`,liveMaybe:s=>`vielleicht ${s}`,
  liveFile:'Trashy Live braucht die Kamera. Browser erlauben das nur auf der Website, nicht bei einer als Datei geöffneten Seite.',liveDenied:'Ich darf die Kamera nicht benutzen. Erlaube die Kamera für diese Seite in den Browser-Einstellungen und versuch es nochmal.',
  liveNoCam:'Ich finde auf diesem Gerät keine Kamera.',liveBusy:'Ich konnte die Kamera nicht starten. Schließe andere Apps, die sie benutzen, und versuch es nochmal.',
@@ -719,7 +720,7 @@ ru:{title:'Trashy: ИИ для сортировки мусора',lang:'Язык
  scanning:p=>`Сканирую… ${p}%`,fitting:'Подгоняю рамки…',waiting:'Жду своей очереди…',looking:'Смотрю…',
  noModel:'Не могу найти файл модели.',noNet:'Распознавание изображений не загрузилось. Перезагрузите страницу и попробуйте снова.',
  noTrash:'Не вижу на этом фото знакомого мне мусора.',badPic:'Не получилось открыть это фото. Попробуйте другое.',
- fix:'Неверно? Исправить',fixQ:'Что это на самом деле?',fixNone:'Не мусор',fixSaved:'Спасибо. Исправление сохранено только на этом устройстве.',fixAll:'Спасибо. Я убрал рамки.',mExport:n=>`Сохранить мои исправления в файл (${n})`,
+ fix:'Неверно? Исправить',fixQ:'Что это на самом деле?',fixNone:'Не мусор',fixSaved:'Спасибо. Исправление сохранено только на этом устройстве.',fixAll:'Спасибо. Я убрал рамки.',mExport:n=>`Сохранить мои исправления в файл (${n})`,fixFile:'Готово: исправления сохранены файлом в загрузках.',fixSend:'Хотите помочь Trashy учиться? Пришлите мне этот файл, и я использую ваши исправления для обучения следующей модели. В нём есть небольшие вырезки исправленных предметов, поэтому отправляйте его, только если на них нет ничего личного.',fixHow:'Как отправить',
  dLive:'Наведите камеру, и я скажу, что вижу',liveHint:'Коснитесь экрана, чтобы выйти',liveSee:s=>`Вижу: ${s}.`,liveNone:'Сейчас я не вижу мусора.',liveOr:(a,b)=>`${a} или ${b}`,liveMaybe:s=>`может быть, ${s}`,
  liveFile:'Для Trashy Live нужна камера. Браузеры разрешают её только на сайте, а не на странице, открытой как файл.',liveDenied:'Мне не разрешено использовать камеру. Разрешите камеру для этой страницы в настройках браузера и попробуйте снова.',
  liveNoCam:'Не могу найти камеру на этом устройстве.',liveBusy:'Не удалось запустить камеру. Закройте другие приложения, которые её используют, и попробуйте снова.',
@@ -1097,6 +1098,9 @@ function askFix(row,img,raw,i,gr,btn){
 function exportFixes(){
  const a=h('a',{href:URL.createObjectURL(new Blob([JSON.stringify({format:'trashy-fixes-v1',fixes:fixes()})],{type:'application/json'})),download:'trashy-fixes-'+new Date().toISOString().slice(0,10)+'.json'});
  document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),10000);
+ /* the next step: the about page's "Help Trashy learn" section has the address and the rules for sharing */
+ const row=say(msg('ai'),tr('fixFile'),'joy');
+ body(row).append(h('p',{class:'note'},tr('fixSend')+' ',h('a',{href:'https://trashy-ai.neocities.org/?lang='+S.lang+'#contribute',target:'_blank',rel:'noopener',text:tr('fixHow')})));
 }
 
 /* ---------- Classic method (backup): MobileNet features compared with stored examples ---------- */
