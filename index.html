@@ -661,7 +661,7 @@ en:{title:'Trashy: Trash sorting AI',lang:'Language',loading:'Loading…',
  cats:{Paper:'Paper',Plastic:'Plastic',Glass:'Glass',Metal:'Metal',Trash:'Trash',Bio:'Organic',Rest:'General waste'},
  bins:{Plastic:'yellow bin',Paper:'blue bin',Bio:'green bin',Rest:'black bin'},
  binsHow:'I sort into four bins: plastic and packaging into the yellow bin, paper into the blue bin, food waste into the green bin, everything else into the black bin.',
- glassTip:'Glass isn’t in my bins: it goes to the glass container.',
+ glassTip:'Glass and batteries aren’t in my bins: glass goes to the glass container, batteries and old electronics to a collection box (many shops have one). Never put batteries in a household bin: they can start fires.',
  iTitle:'Put Trashy on your phone',iIntro:'Trashy then opens like an app from your home screen. After the first start it also works without internet.',
  iBtn:'Install Trashy',iDone:'Trashy is installed. You can open it from your home screen.',
  iOther:'Open this page on your phone:',
@@ -694,7 +694,7 @@ de:{title:'Trashy: KI zum Mülltrennen',lang:'Sprache',loading:'Wird geladen…'
  cats:{Paper:'Papier',Plastic:'Plastik',Glass:'Glas',Metal:'Metall',Trash:'Restmüll',Bio:'Bio',Rest:'Restmüll'},
  bins:{Plastic:'Gelbe Tonne',Paper:'Blaue Tonne',Bio:'Grüne Tonne',Rest:'Schwarze Tonne'},
  binsHow:'Ich sortiere in vier Tonnen: Plastik und Verpackungen in die Gelbe Tonne, Papier in die Blaue, Essensreste in die Grüne und alles andere in die Schwarze Tonne.',
- glassTip:'Glas gehört in keine dieser Tonnen, sondern in den Altglascontainer.',
+ glassTip:'Glas und Batterien gehören in keine dieser Tonnen: Glas in den Altglascontainer, Batterien und alte Elektrogeräte in eine Sammelbox (viele Läden haben eine). Batterien nie in den Hausmüll: Sie können Brände auslösen.',
  iTitle:'Trashy aufs Handy holen',iIntro:'Dann öffnet sich Trashy wie eine App von deinem Startbildschirm. Nach dem ersten Start funktioniert es auch ohne Internet.',
  iBtn:'Trashy installieren',iDone:'Trashy ist installiert. Du findest es auf deinem Startbildschirm.',
  iOther:'Öffne diese Seite auf deinem Handy:',
@@ -727,7 +727,7 @@ ru:{title:'Trashy: ИИ для сортировки мусора',lang:'Язык
  cats:{Paper:'Бумага',Plastic:'Пластик',Glass:'Стекло',Metal:'Металл',Trash:'Прочий мусор',Bio:'Органика',Rest:'Прочий мусор'},
  bins:{Plastic:'жёлтый бак',Paper:'синий бак',Bio:'зелёный бак',Rest:'чёрный бак'},
  binsHow:'Я сортирую в четыре бака: пластик и упаковку в жёлтый, бумагу в синий, пищевые отходы в зелёный, всё остальное в чёрный.',
- glassTip:'Стекло не относится к этим бакам: его относят в контейнер для стекла.',
+ glassTip:'Стекло и батарейки не относятся к этим бакам: стекло — в контейнер для стекла, батарейки и старую электронику — в пункт приёма (во многих магазинах есть коробка для батареек). Никогда не выбрасывайте батарейки в бытовой мусор: они могут вызвать пожар.',
  iTitle:'Установить Trashy на телефон',iIntro:'Trashy будет открываться как приложение с главного экрана. После первого запуска он работает и без интернета.',
  iBtn:'Установить Trashy',iDone:'Trashy установлен. Он теперь на вашем главном экране.',
  iOther:'Откройте эту страницу на телефоне:',
@@ -1009,6 +1009,8 @@ function msg(who){
 function say(row,text,m='idle',big=false){mood(row,m);body(row).replaceChildren(h('p',{class:big?'say big':'say',text}));return row}
 const ai=(text,m)=>say(msg('ai'),text,m);
 const greet=()=>ai(fmt('greet',botName()),'joy');
+/* "no trash here": with a four-bin model, also say that glass and batteries are outside its bins (a battery photo can end here) */
+function noTrash(row){say(row,tr('noTrash'),'wow');if(S.det.cur?.cfg.bins)body(row).append(h('p',{class:'note',text:tr('glassTip')}));return row}
 function how(){
  const [title,...steps]=tr('how'),row=msg('ai');mood(row,'idle');
  body(row).replaceChildren(h('p',{class:'say',text:title}),h('ol',{class:'steps2'},steps.map(s=>h('li',{text:s}))));
@@ -1590,13 +1592,13 @@ async function handle({url,row,pic}){
   const img=await toImg(url);await nextFrame();
   await S.det.ready;
   if(S.det.cur){const ds=await detectDF(img);if(ds.length)return showDetections(row,img,ds)}
-  if(!await loadClassic()){react(S.det.cur?'none':'error');return S.det.cur?say(row,tr('noTrash'),'wow'):say(row,tr(S.classic.model?'noNet':'noModel'))}
+  if(!await loadClassic()){react(S.det.cur?'none':'error');return S.det.cur?noTrash(row):say(row,tr(S.classic.model?'noNet':'noModel'))}
   if(!S.det.cur&&S.classic.model.some(c=>c.name==='background')){
    const ds=await detectClassic(img,progress);
    if(ds.length)return showDetections(row,img,ds);
   }
   const r=predict(embed(img));
-  if(r[0].n==='background'){react('none');return say(row,tr('noTrash'),'wow')}
+  if(r[0].n==='background'){react('none');return noTrash(row)}
   showResult(row,r.filter(x=>x.n!=='background'));
  }catch(_){react('error');say(row,tr('badPic'),'wow')}
 }
